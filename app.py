@@ -209,10 +209,11 @@ with tab_extract:
         m3.metric("Modèle LLM (Phase 2)", res.phase2.model_used, f"{res.phase2.elapsed_seconds}s")
         m4.metric("Chunks RAG créés (Phase 3)", f"{res.phase3.num_chunks} chunks", f"Type: {res.phase2.detected_doc_type}")
 
-        sub_sum, sub_struct, sub_tables, sub_raw, sub_chunks = st.tabs(
+        sub_sum, sub_struct, sub_json, sub_tables, sub_raw, sub_chunks = st.tabs(
             [
                 "📋 Fiche de Synthèse (.md / .txt)",
                 "🏛️ Markdown Structuré (Phase 2)",
+                "🏷️ Données Typées JSON (Pydantic)",
                 "📊 Tableaux Financiers & Votes (Excel / SQLite)",
                 "🔬 Markdown Brut OCR (Phase 1)",
                 "🧩 Découpage Chunks RAG (Phase 3)",
@@ -245,6 +246,43 @@ with tab_extract:
                 mime="text/markdown",
             )
             st.markdown(res.phase2.structured_markdown)
+
+        with sub_json:
+            json_p = getattr(res, "structured_json_path", None)
+            if json_p and Path(json_p).exists():
+                json_text = Path(json_p).read_text(encoding="utf-8")
+                st.download_button(
+                    "⬇️ Télécharger le JSON Certifié Pydantic (.json)",
+                    data=json_text,
+                    file_name=Path(json_p).name,
+                    mime="application/json",
+                    use_container_width=True,
+                )
+                try:
+                    parsed_json = json.loads(json_text)
+                    doc_type_extracted = parsed_json.get("type_document")
+                    if doc_type_extracted == "copropriete_ag":
+                        col_j1, col_j2, col_j3, col_j4 = st.columns(4)
+                        col_j1.metric("Copropriété", str(parsed_json.get("nom_copropriete") or "Non spécifié")[:25])
+                        col_j2.metric("Date de l'AG", str(parsed_json.get("date_ag") or "Non spécifiée"))
+                        col_j3.metric("Syndic", str(parsed_json.get("syndic") or "Non spécifié"))
+                        col_j4.metric(
+                            "Total Budget / Travaux Votés",
+                            f"{parsed_json.get('total_budget_ou_travaux_votes_ttc', 0):,.2f} €",
+                        )
+                        st.markdown("##### 🏛️ Liste Typée Pydantic des Résolutions")
+                        res_list = parsed_json.get("resolutions", [])
+                        if res_list:
+                            import pandas as pd
+                            df_res = pd.DataFrame(res_list)
+                            display_cols = [c for c in ["numero", "titre", "statut", "majorite", "votes_pour", "votes_contre", "abstentions", "montant_vote_ttc"] if c in df_res.columns]
+                            st.dataframe(df_res[display_cols], use_container_width=True)
+                    st.markdown("##### 📄 Contenu JSON Validé")
+                    st.json(parsed_json)
+                except Exception as e:
+                    st.code(json_text, language="json")
+            else:
+                st.info("Aucun JSON structuré disponible.")
 
         with sub_tables:
             tbl_paths = getattr(res, "table_paths", {}) or {}
@@ -377,11 +415,21 @@ with tab_library:
             chunks_file = config.get_path("output_chunks_dir") / f"{stem}_chunks.json"
             excel_file = config.get_path("output_tables_dir") / f"{stem}_tableaux.xlsx"
             sqlite_file = config.get_path("output_tables_dir") / f"{stem}_tables.db"
+            json_file = config.get_path("output_json_dir") / f"{stem}_structured.json"
 
-            if excel_file.exists() or sqlite_file.exists():
-                st.markdown("#### 📊 Exports Tableaux Financiers & Votes")
-                col_tab1, col_tab2 = st.columns(2)
+            if excel_file.exists() or sqlite_file.exists() or json_file.exists():
+                st.markdown("#### 📊 Exports Typés & Tableaux (Pydantic / Excel / SQLite)")
+                col_tab1, col_tab2, col_tab3 = st.columns(3)
                 with col_tab1:
+                    if json_file.exists():
+                        st.download_button(
+                            "⬇️ Télécharger JSON Pydantic (.json)",
+                            data=json_file.read_text(encoding="utf-8"),
+                            file_name=json_file.name,
+                            mime="application/json",
+                            use_container_width=True,
+                        )
+                with col_tab2:
                     if excel_file.exists():
                         with open(excel_file, "rb") as f:
                             st.download_button(
@@ -391,7 +439,7 @@ with tab_library:
                                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                 use_container_width=True,
                             )
-                with col_tab2:
+                with col_tab3:
                     if sqlite_file.exists():
                         with open(sqlite_file, "rb") as f:
                             st.download_button(

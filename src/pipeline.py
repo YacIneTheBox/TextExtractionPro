@@ -10,6 +10,8 @@ from src.config import AppConfig
 from src.phase1_ocr import OCRResult, Phase1DoclingExtractor
 from src.phase2_llm import Phase2LLMProcessor, Phase2Result
 from src.phase3_rag import Phase3RAGManager, Phase3Result
+from src.schemas import StructuredDocument
+from src.structured_extractor import StructuredExtractor
 from src.table_exporter import ExtractedTable, TableExporter
 
 logger = logging.getLogger(__name__)
@@ -22,12 +24,14 @@ class PipelineResult:
     phase2: Phase2Result
     phase3: Phase3Result
     table_paths: dict[str, Path]
+    structured_json_path: Path
+    structured_data: Optional[StructuredDocument]
     total_elapsed_seconds: float
     profile_used: str
 
 
 class ExtractionPipeline:
-    """Orchestrateur complet des 3 phases : OCR Docling -> LLM Ollama -> RAG ChromaDB + Export Excel/SQLite."""
+    """Orchestrateur complet : OCR Docling -> LLM Ollama -> RAG ChromaDB + Export Excel/SQLite + Schéma Pydantic JSON."""
 
     def __init__(self, config: Optional[AppConfig] = None, profile_override: Optional[str] = None):
         self.config = config or AppConfig(profile_override=profile_override)
@@ -35,6 +39,7 @@ class ExtractionPipeline:
         self.phase2 = Phase2LLMProcessor(self.config)
         self.phase3 = Phase3RAGManager(self.config)
         self.table_exporter = TableExporter(self.config.get_path("output_tables_dir"))
+        self.structured_extractor = StructuredExtractor(self.config)
 
     def run(
         self,
@@ -83,6 +88,17 @@ class ExtractionPipeline:
         extracted_tables = self.table_exporter.extract_from_markdown(p2_res.structured_markdown)
         table_paths = self.table_exporter.export_all(pdf_path.stem, extracted_tables)
 
+        # Extraction structurée stricte selon schémas Pydantic (Option B : JSON certifié)
+        if progress_callback:
+            progress_callback("Extraction structurée stricte selon schéma Pydantic (JSON certifié)...")
+        structured_data = self.structured_extractor.extract(
+            raw_markdown=p1_res.markdown_content,
+            structured_markdown=p2_res.structured_markdown,
+            doc_stem=pdf_path.stem,
+            doc_type=p2_res.detected_doc_type,
+        )
+        structured_json_path = self.structured_extractor.save_json(structured_data, pdf_path.stem)
+
         total_elapsed = round(time.time() - start_total, 2)
         if progress_callback:
             progress_callback(f"Pipeline terminée avec succès en {total_elapsed}s !")
@@ -93,6 +109,8 @@ class ExtractionPipeline:
             phase2=p2_res,
             phase3=p3_res,
             table_paths=table_paths,
+            structured_json_path=structured_json_path,
+            structured_data=structured_data,
             total_elapsed_seconds=total_elapsed,
             profile_used=self.config.active_profile_key,
         )

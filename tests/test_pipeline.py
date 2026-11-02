@@ -172,3 +172,76 @@ def test_table_exporter():
     assert len(paths["csvs"]) == 2
 
 
+def test_structured_extractor_and_pydantic_schemas():
+    from src.schemas import CoproAGDocument, DevisFactureDocument
+    from src.structured_extractor import StructuredExtractor, parse_french_amount, parse_votes_from_body
+
+    # Test parseurs déterministes
+    assert parse_french_amount("Le montant s'élève à 965.047,79 € TTC.") == 965047.79
+    assert parse_french_amount("Total TTC : 46 948,00 euros") == 46948.00
+
+    vote_body = """
+| Présents et Représentés | 151 copropriétaire(s) | 63899 / 100000 voix |
+| --- | --- | --- |
+| Ont voté contre | - | 654 / 100000 voix |
+| Abstentions | 3 copropriétaire(s) | 1349 / 100000 voix |
+| Ont voté pour | 147 copropriétaire(s) | 61896 / 100000 voix |
+"""
+    pour, contre, abst, total = parse_votes_from_body(vote_body)
+    assert pour == 61896
+    assert contre == 654
+    assert abst == 1349
+    assert total == 63899
+
+    cfg = AppConfig(profile_override="rtx3070_8gb")
+    extractor = StructuredExtractor(cfg)
+
+    sample_raw = """
+## NEXITY PARIS IGH - Syndic
+ADRESSE DE L'IMMEUBLE AGATE 19 RUE BOBILLOT 75013 PARIS
+Le mercredi 13 avril 2022
+
+## RESOLUTION N° 1 DESIGNATION DU PRESIDENT DE SEANCE
+Clé 0003-1 Charges communes
+Ont voté pour : 61120 voix. Ont voté contre : 0 voix. Abstentions : 1797 voix. Total voix : 62917.
+Cette résolution est adoptée.
+
+## RESOLUTION N° 2 TRAVAUX DE REFECTION DE TOITURE
+L'assemblée générale approuve les travaux selon devis de 46 948,00 € TTC.
+Ont voté pour : 58000 voix. Ont voté contre : 3000 voix. Abstentions : 1000 voix.
+Cette résolution est adoptée.
+
+## RESOLUTION N° 3 VIDEOSURVEILLANCE
+Cette résolution est rejetée.
+Ont voté contre : 45000 voix.
+"""
+    doc = extractor.extract_copro_ag(sample_raw, sample_raw, doc_stem="test_ag")
+    assert isinstance(doc, CoproAGDocument)
+    assert "AGATE" in doc.nom_copropriete
+    assert "75013" in doc.nom_copropriete
+    assert doc.syndic == "NEXITY PARIS IGH"
+    assert doc.nombre_resolutions == 3
+    assert doc.nombre_resolutions_votees == 2
+    assert doc.nombre_resolutions_refusees == 1
+    assert doc.total_budget_ou_travaux_votes_ttc == 46948.00
+
+    assert doc.resolutions[0].numero == 1
+    assert doc.resolutions[0].statut == "Voté"
+    assert doc.resolutions[0].votes_pour == 61120
+
+    assert doc.resolutions[1].numero == 2
+    assert doc.resolutions[1].statut == "Voté"
+    assert doc.resolutions[1].montant_vote_ttc == 46948.00
+
+    assert doc.resolutions[2].numero == 3
+    assert doc.resolutions[2].statut == "Refusé"
+
+    # Test export et re-lecture JSON certifié
+    json_path = extractor.save_json(doc, "test_ag")
+    assert json_path.exists()
+    reloaded = CoproAGDocument.model_validate_json(json_path.read_text(encoding="utf-8"))
+    assert reloaded.nombre_resolutions == 3
+    assert reloaded.total_budget_ou_travaux_votes_ttc == 46948.00
+
+
+

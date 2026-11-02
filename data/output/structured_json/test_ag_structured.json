@@ -1,0 +1,53 @@
+{
+  "type_document": "copropriete_ag",
+  "nom_copropriete": "AGATE 19 RUE BOBILLOT 75013 PARIS",
+  "date_ag": "mercredi 13 avril 2022",
+  "syndic": "NEXITY PARIS IGH",
+  "total_tantiemes_immeuble": 100000,
+  "tantiemes_presents_representes": null,
+  "nombre_resolutions": 3,
+  "nombre_resolutions_votees": 2,
+  "nombre_resolutions_refusees": 1,
+  "total_budget_ou_travaux_votes_ttc": 46948.0,
+  "resolutions": [
+    {
+      "numero": 1,
+      "titre": "Designation du president de seance",
+      "statut": "Voté",
+      "majorite": null,
+      "votes_pour": 61120,
+      "votes_contre": 0,
+      "abstentions": 1797,
+      "total_voix_exprimees": 62917,
+      "montant_vote_ttc": null,
+      "prestataire_retenu": null,
+      "synthese": "Clé 0003-1 Charges communes"
+    },
+    {
+      "numero": 2,
+      "titre": "Travaux de refection de toiture",
+      "statut": "Voté",
+      "majorite": null,
+      "votes_pour": 58000,
+      "votes_contre": 3000,
+      "abstentions": 1000,
+      "total_voix_exprimees": 62000,
+      "montant_vote_ttc": 46948.0,
+      "prestataire_retenu": null,
+      "synthese": "L'assemblée générale approuve les travaux selon devis de 46 948,00 € TTC."
+    },
+    {
+      "numero": 3,
+      "titre": "Videosurveillance",
+      "statut": "Refusé",
+      "majorite": null,
+      "votes_pour": null,
+      "votes_contre": 45000,
+      "abstentions": null,
+      "total_voix_exprimees": null,
+      "montant_vote_ttc": null,
+      "prestataire_retenu": null,
+      "synthese": "Cette résolution est rejetée."
+    }
+  ]
+}

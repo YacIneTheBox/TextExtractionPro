@@ -144,8 +144,7 @@
 - Mme VUILLOT VALERIE (124)
 - SCI WENRONG (130)
 - M. ZENOR SCI D'ITALIE (224)
-- M. ZIBULSKI MARC (216)
-- Guy (224)
+- M. ZIBULSKI MARC (216) Guy (224)
 
 ---
 
@@ -314,7 +313,7 @@ Cette résolution est adoptée à la majorité simple de 31276 voix sur 62550 vo
 
 ## [Résolution 8] - Quitus au syndic pour sa gestion de lexercice arrete au 31/12/2021 - [Voté]
 
-Mme ARBEY-KATO Mayumi (225) Mme ARNOULT représentée par Mme PERIN Mane Madeleine (334), Indivision BENICHOU Michèle Eric Olivier représentée par M et Mme LAVIGNE MICHEL (919), MM. CORNILLEAU Michel ou Alain représentés par M. RAFALOVICH Alexandre (224) Mme COTTIN CHRISTIANE (232), M. DEGUILLAUME CLAUDE (790), Mme DELOUCHE DUMAINE (340), M. et Mme DIETSCHY Gilles (510), Mme DOS SANTOS LEFEBVRE ANNICK (742) M. DUCOUTUMANY MAXIME représenté par M. RAFALOVICH Alexandre (334), M. et Mme FONTENEAU représentés par M. LAURENT J (365), M. et Mme FONTENEAU GEORGES représentés par M. LAURENT J (334), Mme GAULARD Y représentée par Mme PERIN Mane Madeleine (518), Mme JASMINOFF (654), M LAURENT J (519), M. et Mme LAVIGNE MICHEL (658) Mme LEPAGNOL FLORENCE (531), M. et Mme LEROUX MAURICE (519), Mme MAITRE Marie-Laure (334), Indivision MARTINET ISABELLE (531), M et Mme MONTULL HENRI représentés par M. WEINBERG (225), M. MONTULL HENRI représenté par M. WEINBERG (124), M. et Mme NAVI FARHAD représentés par M. RAFALOVICH Alexandre (334), Mme PERIN Marie Madeleine (519), M. PIERRE MICHAEL représenté par M. et Mme LAVIGNE MICHEL (334), M. PIERRE YVES représenté par M. et Mme LAVIGNE MICHEL (655), M. POURCI François représenté par M WEINBERG (365), M. RAFALOVICH Alexandre (334), M. et Mme RAFALOVICH ET GATT (654) Mme SCHNEIDER CIO MME SCHNEIDER M représentée par M. LAURENT (334), Mme SCHNEIDER MONIQUE . représentée par M. LAURENT J (620) M. WEINBERG (914) Mme WROBLEWSKI Corinne (217)
+Mme ARBEY-KATO Mayumi (225) Mme ARNOULT représentée par Mme PERIN Mane Madeleine (334), Indivision BENICHOU Michèle Eric Olivier représentée par M et Mme LAVIGNE MICHEL (919), MM. CORNILLEAU Michel ou Alain représentés par M. RAFALOVICH Alexandre (224) Mme COTTIN CHRISTIANE (232), M. DEGUILLAUME CLAUDE (790), Mme DELOUCHE DUMAINE (340), M. et Mme DIETSCHY Gilles (510), Mme DOS SANTOS LEFEBVRE ANNICK (742) M. DUCOUTUMANY MAXIME représenté par M. RAFALOVICH Alexandre (334), M. et Mme FONTENEAU représentés par M. LAURENT J (365), M. et Mme FONTENEAU GEORGES représentés par M. LAURENT J (334), Mme GAULARD Y reprèsentée par Mme PERIN Mane Madeleine (518), Mme JASMINOFF (654), M LAURENT J (519), M. et Mme LAVIGNE MICHEL (658) Mme LEPAGNOL FLORENCE (531), M. et Mme LEROUX MAURICE (519), Mme MAITRE Marie-Laure (334), Indivision MARTINET ISABELLE (531), M et Mme MONTULL HENRI représentés par M. WEINBERG (225), M. MONTULL HENRI représenté par M. WEINBERG (124), M. et Mme NAVI FARHAD représentés par M. RAFALOVICH Alexandre (334), Mme PERIN Marie Madeleine (519), M. PIERRE MICHAEL représenté par M. et Mme LAVIGNE MICHEL (334), M. PIERRE YVES représenté par M. et Mme LAVIGNE MICHEL (655), M. POURCI François représenté par M WEINBERG (365), M. RAFALOVICH Alexandre (334), M. et Mme RAFALOVICH ET GATT (654) Mme SCHNEIDER CIO MME SCHNEIDER M représentée par M. LAURENT (334), Mme SCHNEIDER MONIQUE . représentée par M. LAURENT J (620) M. WEINBERG (914) Mme WROBLEWSKI Corinne (217)
 
 Clé de répartition 0003-1 Charges communes générales Article 24
 
@@ -377,7 +376,7 @@ Il convient de procéder au renouvellement de leur mandat et à la désignation 
 - M. GUISSARD
 
 - M. BRION
-2. Mme DEMARRE
+- Mme DEMARRE
 
 ### Vote sur la candidature de Mme MAITRE
 
@@ -442,7 +441,7 @@ Ce qui porte le nombre de présents et représentés ou ayant voté par correspo
 
 Clé de répartition 0003-1 Charges communes générales Article 25 / Article 25-1
 
-Conformément aux dispositions prévues à lArticle 21 de la loi du 10 juillet 1965, I'Assemblée Générale fixe à la somme de 1.500,00 € HT le montant des marchés et contrats à partir duquel la consultation du Conseil Syndical est rendue obligatoire
+Conformément aux dispositions prévues à l'article 21 de la loi du 10 juillet 1965, l'Assemblée Générale fixe à la somme de 1.500,00 € HT le montant des marchés et contrats à partir duquel la consultation du Conseil Syndical est rendue obligatoire
 
 ### Vote sur la proposition
 
@@ -503,7 +502,7 @@ Clé de répartition 0003-1 Charges communes générales
 
 Article 24
 
-Conformément aux dispositions de l'article 43 du décret du 17 mars 1967, l'Assemblée Générale approuve le budget prévisionnel joint à la convocation pour l'exercice du 01/01/2023 au 31/12/2023. Le budget détaillé par postes de dépenses a été élaboré par le Syndic assisté du Conseil Syndical, arrêté à la somme de 927.990,84 € et sera appelé par provisions trimestrielles exigibles le 1er jour de la période fixée.
+Conformément aux dispositions de l'article 43 du décret du 17 mars 1967, l'Assemblée Générale approuve le budget prévisionnel joint à la convocation pour l'exercice du 01/01/2023 au 31/12/2023. Le budget détaillé par postes de dépenses a été élaboré par le Syndic assisté du Conseil Syndical, arrêté à la somme de 927.990,84 € et sera appelé par provisions trimestrielles exigibles le Ier jour de la période fixée.
 
 Le montant de ce budget pourra être révisé lors de la prochaine Assemblée Générale en fonction des dépenses réelles de l'exercice en cours et de l'évolution à attendre des charges courantes de fonctionnement.
 
@@ -750,7 +749,7 @@ Clé de répartition 0003-1 Charges communes générales Article 25 Article 25-1
 
 - 1 Saisie immobilière en vue de la vente des lots de Monsieur et Madame TREIS Thomas
 
-L'assemblée générale; après avoir pris connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
+L'assemblée générale; après avoir   pris connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
 
 - Propriétaires des lots ci-après désignés 8377 (appartement) 8014 (cave) du règlement de copropriété
 - Redevable au syndicat des copropriétaires de la somme de 25.637,49 € à la date du 09 mars 2022.
@@ -759,31 +758,31 @@ L'assemblée générale; après avoir pris connaissance de l'état actuel des pr
 - Autorise, conformément aux termes du décret du 9 juin 1986, la saisie immobilière en vue de la vente des lots dont le détenteur est propriétaire
 - Décide de confier la procédure de saisie immobilière à Maître ELBAZ ou à défaut à tout autre avocat;
 
-L'assemblée générale prend acte qu'à défaut d'enchérisseur, le syndicat de copropriété sera déclaré adjudicataire d'office.
+L'assemblée   générale   prend acte qu'à défaut   denchérisseur, le   syndicat de copropriété sera déclaré adjudicataire d'office.
 
 - 2 Montant de la mise à prix des lots de en vue de leur vente judiciaire.
 
-L'Assemblée générale ayant décidé d'engager une procédure de saisie immobilière à l'encontre de Monsieur et Madame TREIS Thomas
+L'Assemblée générale ayant décidé dengager une procédure de saisie immobilière à l'encontre de Monsieur et Madame TREIS Thomas
 
 - Propriétaire des lots ci-après désignés 8377 (appartement) 8014 (cave) du règlement de copropriété
 - Fixe le montant de la mise à prix à 50.000,00 € ;
 
-L'Assemblée générale prend acte qu'à défaut d'enchérisseur, le syndicat de copropriété sera déclaré adjudicataire d'office
+L'Assemblée générale   prend acte qu'à défaut   d'enchérisseur , le   syndicat de   copropriété sera déclaré adjudicataire d'office
 
 ### Dans cette hypothèse; l'assemblée générale
 
-- Autorise le syndic à faire procéder, par un expert indépendant, à l'estimation de la valeur du bien ou de sa valeur locative, en vue de sa remise en vente ou de sa mise en location.
+- Autorise le syndic à faire procéder, par un expert indépendant; à l'estimation de la valeur du bien ou de sa valeur locative, en vue de sa remise en vente ou de sa mise en location.
 - Décide de remettre lesdits biens en vente
 
 - 3 Détermination du montant des sommes estimées irrecouvrables
 
-L'Assemblée générale, après avoir pris connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
+L'Assemblée générale, après avoir pris   connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
 
 - Propriétaire des lots ci-après désignés 8377 (appartement) 8014 (cave) du règlement de copropriété
 - Redevable au syndicat des copropriétaires de la somme de 25.637,49 € à la date du 09 mars 2022.
 - Constate une créance douteuse pour la somme de 25.637,49 €, et décide en conséquence de ne pas constituer de provision pour dépréciation de créances douteuses.
 
-La provision nécessaire fera l'objet d'une répartition en charges communes générales entre tous les copropriétaires; au titre de l'exercice comptable au cours duquel la créance sera effectivement constatée comme irrécouvrable
+La   provision nécessaire fera lobjet dune répartition en charges communes générales entre tous les copropriétaires; au titre de lexercice comptable au cours duquel la créance sera effectivement constatée comme irrécouvrable
 
 | Vote sur la proposition 1 - Saisie immobilière en vue de la vente des lots de Monsieur et Madame TREIS Thomas |  |  |
 | --- | --- | --- |
@@ -792,10 +791,10 @@ La provision nécessaire fera l'objet d'une répartition en charges communes gé
 | Ont voté contre | 2 copropriétaire(s) | 1125 / 100000 voix |
 | Mme PLE Caroline (334), Mme VENDRELY SABINE (791) |  |  |
 | Abstentions | - | 3991 / 100000 voix |
-| M. CASTIN YVAN (518), M. et Mme LABAIED Nizar représentés par M. et Mme LERAUT PATRICK (530), M. et Mme MILLERET (782), Indivision PETIT Serge Clément (654), Mme TOURNAIRE HUGUETTE (334), M. et Mme WEILL J.B (518), M. et Mme ZUNINO THIERRY représentés par Mme TOURNAIRE HUGUETTE (655) |  |  |
+| M. CASTIN YVAN (518), M. et Mme LABAIED Nizar représentés par M. et Mme LERAUT PATRICK (530), M. et Mme MILLERET   (782), Indivision PETIT Serge Clément (654), Mme TOURNAIRE HUGUETTE (334), M. et Mme WEILL J.B (518), M. et Mme ZUNINO THIERRY représentés par Mme TOURNAIRE HUGUETTE |  |  |
 | (655) Ont voté pour | 144 copropriétaire(s) | 59364 / 100000 voix |
 
-Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à l'article 25 de la loi du 10 juillet 1965.
+Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à larticle 25 de la loi du 10 juillet 1965.
 
 ### Vote sur la proposition 2 Montant de la mise à prix des lots de en vue de leur vente judiciaire.
 
@@ -873,7 +872,7 @@ voix /
 
 voix
 
-Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à l'article 25 de la loi du 10 juillet 1965.
+Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à larticle 25 de la loi du 10 juillet 1965.
 
 ---
 

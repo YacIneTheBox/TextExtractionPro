@@ -138,6 +138,11 @@ def cmd_process(args: argparse.Namespace) -> None:
                 "Export Tableaux (Excel / SQLite / CSV)",
                 f"Excel  : {excel_p}\nSQLite : {sqlite_p}\nCSVs   : {len(csvs)} tableau(x) exporté(s)",
             )
+    if getattr(result, "structured_json_path", None) and result.structured_json_path.exists():
+        summary_table.add_row(
+            "Export JSON Typé (Schéma Pydantic)",
+            f"Fichier : {result.structured_json_path}",
+        )
     summary_table.add_row("Temps Total", f"[bold]{result.total_elapsed_seconds} secondes[/bold]")
 
     console.print(summary_table)

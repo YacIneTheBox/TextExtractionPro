@@ -106,4 +106,5 @@ paths:
   output_summary_dir: "data/output/summaries"
   output_chunks_dir: "data/output/chunks"
   output_tables_dir: "data/output/tables"
+  output_json_dir: "data/output/structured_json"
   chromadb_dir: "data/chromadb"
