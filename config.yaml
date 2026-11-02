@@ -1,0 +1,109 @@
+# ==============================================================================
+# Configuration TextExtractionPro - Pipeline OCR Sémantique, Synthèse LLM & RAG
+# ==============================================================================
+
+# Profil matériel actif : "rtx3070_8gb" (actuel) ou "rtx5070_16gb" (futur)
+# Peut aussi être changé à la volée dans l'interface Web ou via --profile en CLI
+active_profile: "rtx3070_8gb"
+
+profiles:
+  rtx3070_8gb:
+    name: "NVIDIA RTX 3070 (8 Go VRAM)"
+    vram_gb: 8
+    # Sur 8 Go de VRAM, on libère explicitement la VRAM entre la Phase 1 (Docling)
+    # et la Phase 2 (Ollama LLM) pour éviter tout dépassement mémoire (OOM).
+    unload_between_phases: true
+    # Décharge aussi le LLM d'Ollama après la Phase 2 si besoin
+    ollama_keep_alive: "5m"
+    ocr:
+      device: "cuda"
+      # Échelle de rendu des pages PDF (2.5 = ~180 DPI, idéal pour très petits caractères sans saturer 8 Go)
+      images_scale: 2.5
+      ocr_batch_size: 2
+      layout_batch_size: 2
+      table_batch_size: 2
+    llm:
+      # Ordre de préférence des modèles pour 8 Go VRAM (utilise automatiquement le 1er installé)
+      preferred_models:
+        - "qwen2.5:7b-instruct"
+        - "qwen2.5:7b"
+        - "qwen3.5:9b"
+        - "mistral:7b"
+        - "gemma4:e2b"
+        - "gemma2:2b"
+      recommended_pull: "qwen2.5:7b-instruct"
+      num_ctx: 8192
+      temperature: 0.1
+      # Taille max d'un bloc envoyé au LLM en une passe (en caractères)
+      max_section_chars: 12000
+
+  rtx5070_16gb:
+    name: "NVIDIA RTX 5070 (16 Go VRAM)"
+    vram_gb: 16
+    # Sur 16 Go de VRAM, Docling et Ollama peuvent cohabiter ou s'enchaîner avec de gros batchs
+    unload_between_phases: false
+    ollama_keep_alive: "30m"
+    ocr:
+      device: "cuda"
+      # Échelle supérieure (3.0 = ~216 DPI) pour les micro-caractères extrêmes
+      images_scale: 3.0
+      ocr_batch_size: 8
+      layout_batch_size: 8
+      table_batch_size: 4
+    llm:
+      # Modèles 12B-14B recommandés dans Instructions.txt pour 16 Go de VRAM
+      preferred_models:
+        - "qwen2.5:14b-instruct-q4_K_M"
+        - "qwen2.5:14b"
+        - "mistral-nemo:12b-instruct-2407-q4_K_M"
+        - "mistral-nemo:12b"
+        - "qwen3.5:9b"
+      recommended_pull: "qwen2.5:14b"
+      num_ctx: 16384
+      temperature: 0.1
+      max_section_chars: 28000
+
+# Configuration Phase 1 : Extraction visuelle & OCR Sémantique (Docling)
+ocr_settings:
+  do_ocr: true
+  do_table_structure: true
+  table_mode: "accurate"         # "accurate" (TableFormer précis pour devis financiers) ou "fast"
+  force_full_page_ocr: true      # OcrMode.FULL_PAGE activé par défaut pour ne jamais rater le texte sous les paraphes/tampons
+  languages: ["fr", "en"]
+  ocr_engine: "easyocr"          # "easyocr" (très bon sur petits caractères FR) ou "rapidocr"
+
+# Configuration Phase 2 : Nettoyage, Structuration & Synthèse (Ollama)
+llm_settings:
+  ollama_host: "http://127.0.0.1:11434"
+  # Type de document par défaut : "auto", "copropriete_ag", "devis_facture", "general"
+  default_doc_type: "auto"
+  generate_executive_summary: true
+
+# Configuration Phase 3 : Stratégie d'ingestion RAG (Embeddings Multilingues, Re-ranker Cross-Encoder & ChromaDB)
+rag_settings:
+  # Modèle d'embeddings haute performance multilingue / français (très supérieur au MiniLM anglais par défaut)
+  embedding_model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  # Re-ranker cross-encoder pour réévaluer sémantiquement les candidats
+  use_reranker: true
+  reranker_model: "corrius/cross-encoder-mmarco-mMiniLMv2-L12-H384-v1"
+  # Découpage hiérarchique basé sur les balises Markdown générées en Phase 2
+  headers_to_split_on:
+    - ["#", "Document"]
+    - ["##", "Section"]
+    - ["###", "Sous_Section"]
+  # Taille maximale d'un chunk si une section dépasse cette limite (en caractères)
+  max_chunk_size: 3500
+  chunk_overlap: 250
+  # Collection ChromaDB locale
+  collection_name: "documents_copro_rag_v2"
+  top_k_retrieval: 5
+
+# Dossiers de travail
+paths:
+  input_dir: "data/input"
+  output_raw_md_dir: "data/output/raw_md"
+  output_structured_md_dir: "data/output/structured_md"
+  output_summary_dir: "data/output/summaries"
+  output_chunks_dir: "data/output/chunks"
+  output_tables_dir: "data/output/tables"
+  chromadb_dir: "data/chromadb"

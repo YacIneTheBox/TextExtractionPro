@@ -1,0 +1,31 @@
+promt :
+ ok tu es expert en IA et en solution local , j'ai un besoin pour un projet d'ingerer de gros pdf avec parfois des ecriture tres petite , donc il faut un excellent ocr . La seconde etape est de faire une syntese dans un autre fichier en txt ou un md pour qu'il sois facile de retrouver les informations .
+
+Avant de repondre pose moi des question pour plus de precision
+
+
+
+details du plan :
+
+Avec 16 Go de VRAM sur ta RTX 5070 sous Linux et une contrainte de temps relâchée (traitement asynchrone), tu disposes de la configuration idéale pour faire tourner une pipeline d'extraction par apprentissage profond. Les documents de copropriété (devis, AG) sont le pire cauchemar de l'OCR classique à cause des tableaux financiers et du texte en minuscules.
+
+Voici l'architecture locale recommandée pour transformer ces PDFs en un Markdown sémantique prêt pour un RAG.
+
+Phase 1 : Extraction visuelle et OCR sémantique
+Oublie Tesseract, il perdra la structure des colonnes et des tableaux de devis. Tourne-toi vers Docling (par IBM) ou Marker (par Vik Paruchuri, basé sur Surya OCR).
+
+    Pourquoi ce choix : Ces outils ne font pas que lire le texte, ils analysent la mise en page (Layout Analysis) via des modèles de vision. Ils détectent l'ordre de lecture des multi-colonnes et, surtout, convertissent les tableaux de devis complexes en tableaux Markdown purs. Surya OCR est particulièrement performant sur les très petits caractères.
+
+    Exécution : Ils tourneront directement sur ta 5070, traitant un PDF de 40 pages en quelques minutes en arrière-plan.
+
+Phase 2 : Structuration et Synthèse via LLM Local
+Le Markdown brut sorti de l'OCR contiendra du bruit (en-têtes de page répétés, clauses légales génériques). Tu dois passer ce texte dans un LLM local via Ollama pour le nettoyer et le structurer avant l'injection RAG.
+
+    Le modèle : Un modèle comme Qwen2.5-14B-Instruct ou Mistral-Nemo-12B (en quantification Q4_K_M ou Q6_K) tiendra parfaitement dans tes 16 Go de VRAM. Ils ont un excellent niveau en français et une grande fenêtre de contexte.
+
+    Le prompt de traitement : Demande au LLM de restructurer le Markdown en ajoutant des balises claires. Par exemple, pour un PV d'AG, le LLM doit standardiser chaque résolution sous le format : ## [Résolution X] - [Titre] - [Voté/Refusé].
+
+Phase 3 : Stratégie d'ingestion RAG (Chunking)
+Pour une copropriété, un découpage (chunking) classique par nombre de mots (ex: 500 tokens) va couper des devis en deux ou séparer une résolution d'AG de son résultat de vote.
+
+    Utilise un MarkdownTextSplitter (disponible dans LangChain ou LlamaIndex). Il découpera le document en se basant sur les titres ## générés à l'étape précédente. Ainsi, chaque "chunk" envoyé dans ta base vectorielle représentera une entité logique complète (un devis entier, ou une résolution d'AG complète).

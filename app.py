@@ -1,0 +1,424 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import streamlit as st
+
+from src.config import AppConfig, detect_gpu
+from src.phase2_llm import Phase2LLMProcessor
+from src.phase3_rag import Phase3RAGManager
+from src.pipeline import ExtractionPipeline
+
+st.set_page_config(
+    page_title="TextExtractionPro - OCR Sémantique, Synthèse & RAG Local",
+    page_icon="📄",
+    layout="wide",
+)
+
+
+def init_state() -> None:
+    if "profile_key" not in st.session_state:
+        cfg = AppConfig()
+        st.session_state.profile_key = cfg.active_profile_key
+    if "chat_history" not in st.session_state:
+        st.session_state.chat_history = []
+    if "last_result" not in st.session_state:
+        st.session_state.last_result = None
+
+
+init_state()
+config = AppConfig(profile_override=st.session_state.profile_key)
+gpu_info = detect_gpu()
+llm_proc = Phase2LLMProcessor(config)
+rag_mgr = Phase3RAGManager(config)
+
+# ==============================================================================
+# BARRE LATÉRALE : PROFIL GPU (RTX 3070 8GB / RTX 5070 16GB) & PARAMÈTRES
+# ==============================================================================
+with st.sidebar:
+    st.title("⚙️ Configuration Locale")
+
+    st.subheader("🖥️ Carte Graphique & VRAM")
+    if gpu_info.available:
+        st.success(
+            f"**{gpu_info.name}**\n\n"
+            f"VRAM Totale : **{gpu_info.total_vram_mb} Mo** ({gpu_info.total_vram_gb} Go)\n\n"
+            f"VRAM Libre : **{gpu_info.free_vram_mb} Mo**"
+        )
+    else:
+        st.warning("Aucun GPU NVIDIA détecté (Exécution CPU)")
+
+    profile_options = list(config.profiles.keys())
+    profile_labels = {
+        "rtx3070_8gb": "RTX 3070 (8 Go VRAM) - Actuel",
+        "rtx5070_16gb": "RTX 5070 (16 Go VRAM) - Futur",
+    }
+    selected_profile = st.selectbox(
+        "Profil Matériel",
+        options=profile_options,
+        index=profile_options.index(st.session_state.profile_key),
+        format_func=lambda k: profile_labels.get(k, k),
+        help="Le profil RTX 3070 8 Go décharge automatiquement Docling de la VRAM avant de lancer Ollama pour éviter tout dépassement mémoire.",
+    )
+    if selected_profile != st.session_state.profile_key:
+        st.session_state.profile_key = selected_profile
+        config.set_profile(selected_profile, persist=True)
+        st.rerun()
+
+    st.divider()
+    st.subheader("🔍 Phase 1 : OCR Docling")
+    doc_type = st.selectbox(
+        "Type de document",
+        options=["auto", "copropriete_ag", "devis_facture", "general"],
+        format_func=lambda x: {
+            "auto": "Détection Automatique",
+            "copropriete_ag": "PV d'AG de Copropriété",
+            "devis_facture": "Devis / Facture / Tableau Financier",
+            "general": "Document Général",
+        }[x],
+    )
+    ocr_engine = st.selectbox(
+        "Moteur OCR petits caractères",
+        options=["easyocr", "rapidocr"],
+        index=0 if config.ocr_settings.get("ocr_engine") == "easyocr" else 1,
+        help="EasyOCR est très précis sur le français et les petits caractères ; RapidOCR est plus rapide.",
+    )
+    images_scale = st.slider(
+        "Échelle de résolution (Zoom OCR)",
+        min_value=1.5,
+        max_value=3.5,
+        value=float(config.ocr_settings.get("images_scale", 2.5)),
+        step=0.25,
+        help="Augmentez à 2.5 ou 3.0 pour lire les écritures minuscules (clauses, bas de page).",
+    )
+    force_full_ocr = st.checkbox(
+        "Forcer l'OCR pleine page (Scans images)",
+        value=bool(config.ocr_settings.get("force_full_page_ocr", False)),
+    )
+
+    st.divider()
+    st.subheader("🧠 Phase 2 : LLM Ollama")
+    installed_models = llm_proc.list_installed_models()
+    default_model = llm_proc.select_best_model()
+    if installed_models:
+        default_idx = installed_models.index(default_model) if default_model in installed_models else 0
+        selected_model = st.selectbox("Modèle Ollama actif", options=installed_models, index=default_idx)
+    else:
+        selected_model = st.text_input("Modèle Ollama", value=default_model)
+        st.caption("⚠️ Aucun modèle détecté. Lancez `ollama pull qwen2.5:7b-instruct`.")
+
+    st.caption(
+        f"Fenêtre de contexte : **{config.llm_settings.get('num_ctx')} tokens** | "
+        f"Déchargement VRAM auto : **{'Oui' if config.unload_between_phases else 'Non'}**"
+    )
+
+# ==============================================================================
+# EN-TÊTE PRINCIPAL & ONGLETS
+# ==============================================================================
+st.title("📄 TextExtractionPro — Pipeline OCR Sémantique, Synthèse & RAG")
+st.markdown(
+    "**Phase 1 :** Extraction visuelle & tableaux via **IBM Docling** &nbsp;|&nbsp; "
+    "**Phase 2 :** Structuration & Synthèse via **Ollama LLM** &nbsp;|&nbsp; "
+    "**Phase 3 :** Découpage Markdown & RAG via **ChromaDB**"
+)
+
+tab_extract, tab_rag, tab_library = st.tabs(
+    [
+        "🚀 1. Extraction & Synthèse PDF",
+        "💬 2. Recherche & Questions RAG (ChromaDB)",
+        "📚 3. Bibliothèque des Fichiers Générés",
+    ]
+)
+
+# ==============================================================================
+# ONGLET 1 : EXTRACTION & SYNTHÈSE PDF
+# ==============================================================================
+with tab_extract:
+    col_up, col_demo = st.columns([3, 1])
+
+    with col_up:
+        uploaded_file = st.file_uploader(
+            "Déposez votre fichier PDF (PV d'AG, Devis, Contrat avec petits caractères...)",
+            type=["pdf"],
+        )
+
+    with col_demo:
+        st.markdown("##### Pas de PDF sous la main ?")
+        if st.button("🛠️ Générer un PDF de test (AG + Devis)", use_container_width=True):
+            from tests.generate_sample_pdf import generate_copro_sample_pdf
+
+            sample_path = config.get_path("input_dir") / "PV_AG_et_Devis_Copropriete_Test.pdf"
+            generate_copro_sample_pdf(sample_path)
+            st.success(f"PDF de test créé : `{sample_path.name}`")
+
+    input_dir = config.get_path("input_dir")
+    existing_pdfs = sorted(input_dir.glob("*.pdf"))
+    selected_existing = None
+    if existing_pdfs:
+        selected_existing = st.selectbox(
+            "Ou sélectionnez un PDF présent dans `data/input/` :",
+            options=[None] + existing_pdfs,
+            format_func=lambda p: "-- Choisir un fichier existant --" if p is None else f"{p.name} ({round(p.stat().st_size / 1024, 1)} Ko)",
+        )
+
+    target_pdf_path = None
+    if uploaded_file is not None:
+        target_pdf_path = input_dir / uploaded_file.name
+        target_pdf_path.write_bytes(uploaded_file.getvalue())
+    elif selected_existing is not None:
+        target_pdf_path = selected_existing
+
+    if target_pdf_path is not None:
+        st.info(f"📌 Fichier prêt à être traité : **{target_pdf_path.name}**")
+        if st.button("▶️ Lancer la Pipeline Complète (Phases 1, 2 & 3)", type="primary", use_container_width=True):
+            status_box = st.status("Exécution de la pipeline d'extraction et de synthèse...", expanded=True)
+            try:
+                pipeline = ExtractionPipeline(config=config)
+
+                def update_ui(msg: str) -> None:
+                    status_box.write(f"⏳ {msg}")
+
+                res = pipeline.run(
+                    pdf_path=target_pdf_path,
+                    doc_type=doc_type,
+                    model_override=selected_model,
+                    force_full_page_ocr=force_full_ocr,
+                    ocr_engine=ocr_engine,
+                    images_scale=images_scale,
+                    index_in_chroma=True,
+                    progress_callback=update_ui,
+                )
+                st.session_state.last_result = res
+                status_box.update(
+                    label=f"✅ Traitement terminé en {res.total_elapsed_seconds}s !",
+                    state="complete",
+                    expanded=False,
+                )
+            except Exception as e:
+                status_box.update(label="❌ Erreur pendant le traitement", state="error")
+                st.error(f"Erreur : {e}")
+
+    # Affichage des résultats du dernier traitement
+    if st.session_state.last_result is not None:
+        res = st.session_state.last_result
+        st.divider()
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Pages extraites (Phase 1)", f"{res.phase1.num_pages} page(s)", f"{res.phase1.elapsed_seconds}s")
+        m2.metric("Tableaux financiers détectés", f"{res.phase1.num_tables} tableau(x)")
+        m3.metric("Modèle LLM (Phase 2)", res.phase2.model_used, f"{res.phase2.elapsed_seconds}s")
+        m4.metric("Chunks RAG créés (Phase 3)", f"{res.phase3.num_chunks} chunks", f"Type: {res.phase2.detected_doc_type}")
+
+        sub_sum, sub_struct, sub_tables, sub_raw, sub_chunks = st.tabs(
+            [
+                "📋 Fiche de Synthèse (.md / .txt)",
+                "🏛️ Markdown Structuré (Phase 2)",
+                "📊 Tableaux Financiers & Votes (Excel / SQLite)",
+                "🔬 Markdown Brut OCR (Phase 1)",
+                "🧩 Découpage Chunks RAG (Phase 3)",
+            ]
+        )
+
+        with sub_sum:
+            dl1, dl2 = st.columns(2)
+            dl1.download_button(
+                "⬇️ Télécharger la Synthèse (.md)",
+                data=res.phase2.executive_summary,
+                file_name=res.phase2.summary_md_path.name,
+                mime="text/markdown",
+                use_container_width=True,
+            )
+            dl2.download_button(
+                "⬇️ Télécharger la Synthèse (.txt)",
+                data=res.phase2.summary_txt_path.read_text(encoding="utf-8"),
+                file_name=res.phase2.summary_txt_path.name,
+                mime="text/plain",
+                use_container_width=True,
+            )
+            st.markdown(res.phase2.executive_summary)
+
+        with sub_struct:
+            st.download_button(
+                "⬇️ Télécharger le Markdown Structuré (.md)",
+                data=res.phase2.structured_markdown,
+                file_name=res.phase2.structured_md_path.name,
+                mime="text/markdown",
+            )
+            st.markdown(res.phase2.structured_markdown)
+
+        with sub_tables:
+            tbl_paths = getattr(res, "table_paths", {}) or {}
+            excel_p = tbl_paths.get("excel")
+            sqlite_p = tbl_paths.get("sqlite") or tbl_paths.get("db")
+
+            if excel_p and Path(excel_p).exists():
+                st.markdown("#### 📊 Export automatique des tableaux financiers et votes")
+                st.caption("Chaque tableau détecté est typé et exporté en onglet Excel, table SQLite et fichier CSV.")
+                col_ex1, col_ex2 = st.columns(2)
+                with col_ex1:
+                    with open(excel_p, "rb") as f:
+                        st.download_button(
+                            "⬇️ Télécharger le classeur Excel (.xlsx)",
+                            data=f.read(),
+                            file_name=Path(excel_p).name,
+                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            use_container_width=True,
+                        )
+                with col_ex2:
+                    if sqlite_p and Path(sqlite_p).exists():
+                        with open(sqlite_p, "rb") as f:
+                            st.download_button(
+                                "⬇️ Télécharger la base SQLite (.db)",
+                                data=f.read(),
+                                file_name=Path(sqlite_p).name,
+                                mime="application/x-sqlite3",
+                                use_container_width=True,
+                            )
+                st.info(f"📁 Fichiers exportés dans : `{Path(excel_p).parent}`")
+            else:
+                st.info("Aucun tableau financier ou de vote extrait dans ce document.")
+
+        with sub_raw:
+            st.download_button(
+                "⬇️ Télécharger le Markdown Brut Docling (.md)",
+                data=res.phase1.markdown_content,
+                file_name=res.phase1.raw_markdown_path.name,
+                mime="text/markdown",
+            )
+            st.text_area("Sortie brute Docling", value=res.phase1.markdown_content, height=450)
+
+        with sub_chunks:
+            st.download_button(
+                "⬇️ Télécharger les Chunks RAG (.json)",
+                data=res.phase3.chunks_json_path.read_text(encoding="utf-8"),
+                file_name=res.phase3.chunks_json_path.name,
+                mime="application/json",
+            )
+            for c in res.phase3.chunks:
+                with st.expander(f"Chunk `{c.chunk_id}` — Section : **{c.section_title}** ({len(c.content)} car.)"):
+                    st.json(c.metadata)
+                    st.markdown(c.content)
+
+# ==============================================================================
+# ONGLET 2 : RECHERCHE & QUESTIONS RAG (CHROMADB)
+# ==============================================================================
+with tab_rag:
+    indexed_docs = rag_mgr.list_indexed_documents()
+    col_f1, col_f2 = st.columns([2, 1])
+    with col_f1:
+        filter_doc = st.selectbox(
+            "Filtrer la recherche sur un document spécifique :",
+            options=["Tous les documents"] + indexed_docs,
+        )
+    with col_f2:
+        top_k = st.slider("Nombre d'extraits (Chunks) à consulter", min_value=2, max_value=10, value=5)
+
+    if not indexed_docs:
+        st.info("Aucun document n'est encore indexé dans ChromaDB. Traitez un PDF dans l'onglet 1 pour activer le RAG.")
+    else:
+        question = st.chat_input("Posez une question précise (ex: Quel est le montant TTC du devis toiture ? La résolution 4 a-t-elle été votée ?)")
+        if question:
+            st.session_state.chat_history.append({"role": "user", "content": question})
+            with st.spinner(f"Recherche dans ChromaDB et génération de la réponse via {selected_model}..."):
+                doc_filter_val = None if filter_doc == "Tous les documents" else filter_doc
+                ans = rag_mgr.ask(
+                    question=question,
+                    top_k=top_k,
+                    filter_doc=doc_filter_val,
+                    model_override=selected_model,
+                )
+                st.session_state.chat_history.append(
+                    {
+                        "role": "assistant",
+                        "content": ans["answer"],
+                        "sources": ans["sources"],
+                        "model": ans["model"],
+                    }
+                )
+
+        for msg in st.session_state.chat_history:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+                if msg.get("sources"):
+                    with st.expander(f"📚 Voir les {len(msg['sources'])} extraits sources (Chunks Markdown)"):
+                        for s in msg["sources"]:
+                            meta = s["metadata"]
+                            score_label = f"**Score RAG :** `{s.get('score')}`"
+                            if s.get("ce_score") is not None:
+                                score_label += f" | **Cross-Encoder :** `{s.get('ce_score')}`"
+                            if s.get("vec_score") is not None:
+                                score_label += f" | **Vecteur :** `{s.get('vec_score')}`"
+
+                            st.markdown(
+                                f"**Document :** `{meta.get('doc_name')}` | **Section :** `{meta.get('section')}` | {score_label}"
+                            )
+                            st.markdown(s["content"])
+                            st.divider()
+
+# ==============================================================================
+# ONGLET 3 : BIBLIOTHÈQUE DES FICHIERS GÉNÉRÉS
+# ==============================================================================
+with tab_library:
+    st.subheader("📂 Synthèses, Documents Structurés & Tableaux sur le disque")
+    sum_files = sorted(config.get_path("output_summary_dir").glob("*_synthese.md"))
+    if not sum_files:
+        st.caption("Aucune synthèse générée pour le moment.")
+    else:
+        chosen_sum = st.selectbox(
+            "Sélectionnez un document traité :",
+            options=sum_files,
+            format_func=lambda p: p.name.replace("_synthese.md", ""),
+        )
+        if chosen_sum:
+            stem = chosen_sum.name.replace("_synthese.md", "")
+            txt_file = config.get_path("output_summary_dir") / f"{stem}_synthese.txt"
+            struct_file = config.get_path("output_structured_md_dir") / f"{stem}_structured.md"
+            raw_file = config.get_path("output_raw_md_dir") / f"{stem}_raw.md"
+            chunks_file = config.get_path("output_chunks_dir") / f"{stem}_chunks.json"
+            excel_file = config.get_path("output_tables_dir") / f"{stem}_tableaux.xlsx"
+            sqlite_file = config.get_path("output_tables_dir") / f"{stem}_tables.db"
+
+            if excel_file.exists() or sqlite_file.exists():
+                st.markdown("#### 📊 Exports Tableaux Financiers & Votes")
+                col_tab1, col_tab2 = st.columns(2)
+                with col_tab1:
+                    if excel_file.exists():
+                        with open(excel_file, "rb") as f:
+                            st.download_button(
+                                "⬇️ Télécharger Classeur Excel (.xlsx)",
+                                data=f.read(),
+                                file_name=excel_file.name,
+                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                use_container_width=True,
+                            )
+                with col_tab2:
+                    if sqlite_file.exists():
+                        with open(sqlite_file, "rb") as f:
+                            st.download_button(
+                                "⬇️ Télécharger Base SQLite (.db)",
+                                data=f.read(),
+                                file_name=sqlite_file.name,
+                                mime="application/x-sqlite3",
+                                use_container_width=True,
+                            )
+                st.divider()
+
+            c1, c2 = st.columns(2)
+            with c1:
+                st.markdown("#### 📋 Synthèse Exécutive")
+                if txt_file.exists():
+                    st.download_button(
+                        "⬇️ Télécharger .txt",
+                        data=txt_file.read_text(encoding="utf-8"),
+                        file_name=txt_file.name,
+                    )
+                st.markdown(chosen_sum.read_text(encoding="utf-8"))
+            with c2:
+                st.markdown("#### 🏛️ Document Structuré (Prêt pour RAG)")
+                if struct_file.exists():
+                    st.download_button(
+                        "⬇️ Télécharger Structuré .md",
+                        data=struct_file.read_text(encoding="utf-8"),
+                        file_name=struct_file.name,
+                    )
+                    st.markdown(struct_file.read_text(encoding="utf-8"))

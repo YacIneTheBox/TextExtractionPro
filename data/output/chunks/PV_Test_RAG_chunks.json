@@ -1,0 +1,50 @@
+[
+  {
+    "chunk_id": "PV_Test_RAG_chunk_0001",
+    "doc_name": "PV_Test_RAG",
+    "section_title": "[Résolution 1] - [Approbation des comptes 2025] - [Voté]",
+    "content": "# Document Structuré : PV_Test_RAG  \n## [Résolution 1] - [Approbation des comptes 2025] - [Voté]\nL'Assemblée Générale approuve les comptes de l'exercice pour un montant de 64 280,50 € TTC.",
+    "metadata": {
+      "doc_name": "PV_Test_RAG",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 1] - [Approbation des comptes 2025] - [Voté]",
+      "sub_part": 1,
+      "char_count": 188,
+      "res_num": "1",
+      "Document": "Document Structuré : PV_Test_RAG",
+      "Section": "[Résolution 1] - [Approbation des comptes 2025] - [Voté]"
+    }
+  },
+  {
+    "chunk_id": "PV_Test_RAG_chunk_0002",
+    "doc_name": "PV_Test_RAG",
+    "section_title": "[Résolution 7] - [Travaux d'étanchéité toiture terrasse] - [Voté]",
+    "content": "## [Résolution 7] - [Travaux d'étanchéité toiture terrasse] - [Voté]\nTravaux confiés à la société Toiture IDF selon devis n°2026-884 d'un montant de 46 948,00 € TTC.\n| Poste | Total HT |\n| Échafaudage | 4 200 € |\n| Étanchéité | 38 480 € |",
+    "metadata": {
+      "doc_name": "PV_Test_RAG",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 7] - [Travaux d'étanchéité toiture terrasse] - [Voté]",
+      "sub_part": 1,
+      "char_count": 238,
+      "res_num": "7",
+      "Document": "Document Structuré : PV_Test_RAG",
+      "Section": "[Résolution 7] - [Travaux d'étanchéité toiture terrasse] - [Voté]"
+    }
+  },
+  {
+    "chunk_id": "PV_Test_RAG_chunk_0003",
+    "doc_name": "PV_Test_RAG",
+    "section_title": "[Résolution 12] - [Installation de bornes de recharge électrique] - [Refusé]",
+    "content": "## [Résolution 12] - [Installation de bornes de recharge électrique] - [Refusé]\nL'assemblée générale décide de rejeter ce projet de bornes de recharge.",
+    "metadata": {
+      "doc_name": "PV_Test_RAG",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 12] - [Installation de bornes de recharge électrique] - [Refusé]",
+      "sub_part": 1,
+      "char_count": 151,
+      "res_num": "12",
+      "Document": "Document Structuré : PV_Test_RAG",
+      "Section": "[Résolution 12] - [Installation de bornes de recharge électrique] - [Refusé]"
+    }
+  }
+]

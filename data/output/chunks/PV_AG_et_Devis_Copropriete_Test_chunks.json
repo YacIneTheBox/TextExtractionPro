@@ -1,0 +1,92 @@
+[
+  {
+    "chunk_id": "PV_AG_et_Devis_Copropriete_Test_chunk_0001",
+    "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+    "section_title": "[Informations Générales] - Procès-Verbal de l'Assemblée Générale Ordinaire du 15 Octobre 2026",
+    "content": "# Document Structuré : PV_AG_et_Devis_Copropriete_Test  \n## [Informations Générales] - Procès-Verbal de l'Assemblée Générale Ordinaire du 15 Octobre 2026  \n**Immeuble :** Résidence Les Jardins d'Haussmann - 42 Avenue de la République, 75011 Paris\n**Syndic en exercice :** Cabinet GestionPro Immobilier (Carte Pro CPI 7501 2024 000 123)\n**Feuille de présence :** Copropriétaires présents ou représentés : 18 sur 22 copropriétaires, totalisant 8 450 / 10 000 tantièmes.",
+    "metadata": {
+      "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+      "doc_type": "copropriete_ag",
+      "section": "[Informations Générales] - Procès-Verbal de l'Assemblée Générale Ordinaire du 15 Octobre 2026",
+      "sub_part": 1,
+      "char_count": 467,
+      "Document": "Document Structuré : PV_AG_et_Devis_Copropriete_Test",
+      "Section": "[Informations Générales] - Procès-Verbal de l'Assemblée Générale Ordinaire du 15 Octobre 2026"
+    }
+  },
+  {
+    "chunk_id": "PV_AG_et_Devis_Copropriete_Test_chunk_0002",
+    "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+    "section_title": "[Résolution 1] - Approbation des comptes de l'exercice clos le 31/12/2025 - Voté (Majorité Article 24)",
+    "content": "## [Résolution 1] - Approbation des comptes de l'exercice clos le 31/12/2025 - Voté (Majorité Article 24)  \n**Détail du vote :**\n*   **Pour :** 8 120 tantièmes\n*   **Contre :** 330 tantièmes (M. Leblanc)\n*   **Abstention :** 0 tantième\n*   **Décision :** ADOPTÉE à la majorité de l'Article 24.  \n**Montant approuvé :** Comptes de charges de l'exercice du 01/01/2025 au 31/12/2025 pour un montant total de **64 280,50 € TTC**.",
+    "metadata": {
+      "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 1] - Approbation des comptes de l'exercice clos le 31/12/2025 - Voté (Majorité Article 24)",
+      "sub_part": 1,
+      "char_count": 425,
+      "Document": "Document Structuré : PV_AG_et_Devis_Copropriete_Test",
+      "Section": "[Résolution 1] - Approbation des comptes de l'exercice clos le 31/12/2025 - Voté (Majorité Article 24)"
+    }
+  },
+  {
+    "chunk_id": "PV_AG_et_Devis_Copropriete_Test_chunk_0003",
+    "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+    "section_title": "[Résolution 2] - Vote du budget prévisionnel 2027 - Voté (Majorité Article 24)",
+    "content": "## [Résolution 2] - Vote du budget prévisionnel 2027 - Voté (Majorité Article 24)  \n**Détail du vote :**\n*   **Pour :** 8 450 tantièmes\n*   **Contre :** 0\n*   **Abstention :** 0\n*   **Décision :** ADOPTÉE à l'unanimité des présents et représentés.  \n**Montant du budget :** **68 500,00 € TTC**.\n**Appels de fonds :** Exigibles les 1er janvier, 1er avril, 1er juillet et 1er octobre 2027.",
+    "metadata": {
+      "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 2] - Vote du budget prévisionnel 2027 - Voté (Majorité Article 24)",
+      "sub_part": 1,
+      "char_count": 387,
+      "Document": "Document Structuré : PV_AG_et_Devis_Copropriete_Test",
+      "Section": "[Résolution 2] - Vote du budget prévisionnel 2027 - Voté (Majorité Article 24)"
+    }
+  },
+  {
+    "chunk_id": "PV_AG_et_Devis_Copropriete_Test_chunk_0004",
+    "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+    "section_title": "[Résolution 3] - Travaux de réfection complète de l'étanchéité de la toiture-terrasse - Voté (Majorité Article 25)",
+    "content": "## [Résolution 3] - Travaux de réfection complète de l'étanchéité de la toiture-terrasse - Voté (Majorité Article 25)  \n**Entreprise retenue :** TOITURE &amp; ÉTANCHÉITÉ ÎLE-DE-FRANCE\n**Devis référencé :** DEV-2026-884  \n**Détail financier du devis :**\n| Poste | Désignation des ouvrages | Qté | Unité | P.U. HT (€) | Total HT (€) |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Lot 1 | Installation de chantier, échafaudage périphérique et grutage | 1 | Forfait | 4 200,00 | 4 200,00 |\n| Lot 2 | Arrachage et évacuation de l'ancien complexe d'étanchéité bitumineux | 280 | m² | 28,00 | 7 840,00 |\n| Lot 3 | Fourniture et pose d'isolant thermique polyuréthane 120mm (R=5,45) | 280 | m² | 45,00 | 12 600,00 |\n| Lot 4 | Étanchéité bicouche élastomère SBS autoprotégée ardoisée (Norme NF) | 280 | m² | 56,00 | 15 680,00 |\n| Lot 5 | Remplacement des 6 entrées d'eaux pluviales (EEP) en plomb + crapaudines U | 6 | unités | 393,33 | 2 360,00 |\n| **TOTAL HT** | | | | | **42 680,00 €** |\n| TVA (10%) | Rénovation énergétique | | | | 4 268,00 € |\n| **TOTAL TTC** | | | | | **46 948,00 €** |  \n**Honoraires syndic :** Fixés à 2,0% HT (**920,81 € TTC**).  \n**Détail du vote :**\n*   **Pour :** 7 600 tantièmes\n*   **Contre :** 850 tantièmes\n*   **Abstention :** 0\n*   **Décision :** ADOPTÉE à la majorité absolue de l'Article 25.  \n**Échéancier de règlement des appels de fonds travaux :**\n*   **1er appel (30% à la commande, le 15/11/2026) :** 14 084,40 € TTC\n*   **2e appel (40% au démarrage chantier, le 15/01/2027) :** 18 779,20 € TTC\n*   **Solde (30% à la réception des travaux, le 15/03/2027) :** 14 084,40 € TTC  \n**Assurances et conditions particulières :**\n*   Assurance Responsabilité Civile et Décennale souscrite auprès d'AXA France IARD (Contrat n° 00001092837465).\n*   Retenue de garantie légale de 5% applicable jusqu'à la levée des réserves.\n*   Pénalités de retard chantier : 150,00 € HT par jour ouvré de retard au-delà du délai contractuel de 6 semaines (hors intempéries).",
+    "metadata": {
+      "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 3] - Travaux de réfection complète de l'étanchéité de la toiture-terrasse - Voté (Majorité Article 25)",
+      "sub_part": 1,
+      "char_count": 1982,
+      "Document": "Document Structuré : PV_AG_et_Devis_Copropriete_Test",
+      "Section": "[Résolution 3] - Travaux de réfection complète de l'étanchéité de la toiture-terrasse - Voté (Majorité Article 25)"
+    }
+  },
+  {
+    "chunk_id": "PV_AG_et_Devis_Copropriete_Test_chunk_0005",
+    "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+    "section_title": "[Résolution 4] - Installation d'un système de vidéosurveillance dans le hall d'entrée - Refusé (Majorité Article 25)",
+    "content": "## [Résolution 4] - Installation d'un système de vidéosurveillance dans le hall d'entrée - Refusé (Majorité Article 25)  \n**Détail financier du devis :**\n*   **Entreprise :** SecuritéPlus\n*   **Montant TTC :** 6 490,00 €\n*   **Description :** Installation de 3 caméras IP.  \n**Détail du vote :**\n*   **Pour :** 2 100 tantièmes\n*   **Contre :** 6 350 tantièmes\n*   **Abstention :** 0\n*   **Décision :** REJETÉE (Refusée).",
+    "metadata": {
+      "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+      "doc_type": "copropriete_ag",
+      "section": "[Résolution 4] - Installation d'un système de vidéosurveillance dans le hall d'entrée - Refusé (Majorité Article 25)",
+      "sub_part": 1,
+      "char_count": 420,
+      "Document": "Document Structuré : PV_AG_et_Devis_Copropriete_Test",
+      "Section": "[Résolution 4] - Installation d'un système de vidéosurveillance dans le hall d'entrée - Refusé (Majorité Article 25)"
+    }
+  },
+  {
+    "chunk_id": "PV_AG_et_Devis_Copropriete_Test_chunk_0006",
+    "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+    "section_title": "[Informations Générales] - Clôture et Clause Légale",
+    "content": "## [Informations Générales] - Clôture et Clause Légale  \n**Clause légale (Article 42 alinéa 2 de la loi du 10 juillet 1965) :**\nLes actions qui ont pour objet de contester les décisions des assemblées générales doivent, à peine de déchéance, être introduites par les copropriétaires opposants ou défaillants, dans un délai de deux mois à compter de la notification desdites décisions qui leur est faite à la diligence du syndic dans un délai d'un mois à compter de la tenue de l'assemblée générale.",
+    "metadata": {
+      "doc_name": "PV_AG_et_Devis_Copropriete_Test",
+      "doc_type": "copropriete_ag",
+      "section": "[Informations Générales] - Clôture et Clause Légale",
+      "sub_part": 1,
+      "char_count": 498,
+      "Document": "Document Structuré : PV_AG_et_Devis_Copropriete_Test",
+      "Section": "[Informations Générales] - Clôture et Clause Légale"
+    }
+  }
+]
