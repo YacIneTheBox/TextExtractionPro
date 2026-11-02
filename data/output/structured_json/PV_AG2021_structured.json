@@ -1,0 +1,13 @@
+{
+  "type_document": "copropriete_ag",
+  "nom_copropriete": null,
+  "date_ag": null,
+  "syndic": null,
+  "total_tantiemes_immeuble": 100000,
+  "tantiemes_presents_representes": null,
+  "nombre_resolutions": 0,
+  "nombre_resolutions_votees": 0,
+  "nombre_resolutions_refusees": 0,
+  "total_budget_ou_travaux_votes_ttc": 0.0,
+  "resolutions": []
+}

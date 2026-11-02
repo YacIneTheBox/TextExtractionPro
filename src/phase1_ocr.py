@@ -298,11 +298,59 @@ class Phase1DoclingExtractor:
         )
         return converter
 
+    def _extract_with_pymupdf(
+        self,
+        pdf_path: Path,
+        progress_callback: Optional[Callable[[str], None]] = None,
+    ) -> OCRResult:
+        """
+        Moteur d'extraction ultra-rapide PyMuPDF4LLM (Option C).
+        Idéal pour les PDFs numériques vectoriels : extrait le texte natif, la mise en page
+        multi-colonnes et les tableaux en < 1 seconde avec 0 Mo de VRAM consommée.
+        """
+        import pymupdf
+        import pymupdf4llm
+
+        start_time = time.time()
+        if progress_callback:
+            progress_callback(f"Extraction ultra-rapide PyMuPDF4LLM sur '{pdf_path.name}'...")
+
+        doc_fitz = pymupdf.open(str(pdf_path))
+        num_pages = len(doc_fitz)
+        doc_fitz.close()
+
+        raw_exported = pymupdf4llm.to_markdown(str(pdf_path))
+        markdown_content = clean_docling_raw_markdown(raw_exported)
+
+        # Détection des tableaux dans le markdown
+        table_matches = re.findall(r"^\|[\s\-:|]+\|$", markdown_content, re.MULTILINE)
+        num_tables = len(table_matches)
+
+        out_dir = self.config.get_path("output_raw_md_dir")
+        raw_md_path = out_dir / f"{pdf_path.stem}_raw.md"
+        raw_md_path.write_text(markdown_content, encoding="utf-8")
+
+        elapsed = round(time.time() - start_time, 2)
+        logger.info(
+            f"Phase 1 (PyMuPDF4LLM) terminée pour {pdf_path.name} en {elapsed}s ({num_pages} pages, {num_tables} tableaux, {len(markdown_content)} car.)."
+        )
+
+        return OCRResult(
+            pdf_path=pdf_path,
+            raw_markdown_path=raw_md_path,
+            markdown_content=markdown_content,
+            num_pages=num_pages,
+            num_tables=num_tables,
+            elapsed_seconds=elapsed,
+            tables_preview=[],
+        )
+
     def extract_pdf(
         self,
         pdf_path: Path | str,
         force_full_page_ocr: Optional[bool] = None,
         ocr_engine: Optional[str] = None,
+        pipeline_engine: Optional[str] = None,
         images_scale: Optional[float] = None,
         progress_callback: Optional[Callable[[str], None]] = None,
     ) -> OCRResult:
@@ -310,9 +358,34 @@ class Phase1DoclingExtractor:
         if not pdf_path.exists():
             raise FileNotFoundError(f"Fichier PDF introuvable : {pdf_path}")
 
-        start_time = time.time()
+        engine = (
+            pipeline_engine
+            or self.config.ocr_settings.get("pipeline_engine", "auto")
+        ).lower()
 
         scanned = is_scanned_pdf(pdf_path)
+
+        # Routage intelligent (Option C : auto)
+        if engine == "auto":
+            if scanned:
+                chosen_engine = "docling"
+                if progress_callback:
+                    progress_callback(
+                        f"Scan détecté sans couche texte -> Routage automatique vers IBM Docling (TableFormer + Full Page OCR)..."
+                    )
+            else:
+                chosen_engine = "pymupdf4llm"
+                if progress_callback:
+                    progress_callback(
+                        f"PDF numérique vectoriel détecté -> Routage automatique vers PyMuPDF4LLM (haute vitesse, 0 VRAM)..."
+                    )
+        else:
+            chosen_engine = engine
+
+        if chosen_engine == "pymupdf4llm":
+            return self._extract_with_pymupdf(pdf_path, progress_callback=progress_callback)
+
+        start_time = time.time()
         use_full_ocr = True if scanned else bool(
             force_full_page_ocr
             if force_full_page_ocr is not None

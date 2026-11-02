@@ -63,8 +63,10 @@ profiles:
       temperature: 0.1
       max_section_chars: 28000
 
-# Configuration Phase 1 : Extraction visuelle & OCR Sémantique (Docling)
+# Configuration Phase 1 : Extraction visuelle & OCR Sémantique (Multi-moteurs Option C)
 ocr_settings:
+  # Moteur d'extraction visuelle : "auto" (routage intelligent scan vs vectoriel), "docling" (IBM TableFormer) ou "pymupdf4llm" (ultra-rapide)
+  pipeline_engine: "auto"
   do_ocr: true
   do_table_structure: true
   table_mode: "accurate"         # "accurate" (TableFormer précis pour devis financiers) ou "fast"

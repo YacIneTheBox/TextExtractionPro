@@ -244,4 +244,33 @@ Ont voté contre : 45000 voix.
     assert reloaded.total_budget_ou_travaux_votes_ttc == 46948.00
 
 
+def test_option_c_multi_engine_and_smart_router():
+    from src.phase1_ocr import Phase1DoclingExtractor, is_scanned_pdf
+    from tests.generate_sample_pdf import generate_copro_sample_pdf
+
+    cfg = AppConfig(profile_override="rtx3070_8gb")
+    p1 = Phase1DoclingExtractor(cfg)
+
+    # 1. Générer et tester le PDF vectoriel de test
+    test_pdf = cfg.get_path("input_dir") / "test_option_c_sample.pdf"
+    generate_copro_sample_pdf(test_pdf)
+
+    # Vérifier le routeur intelligent
+    assert is_scanned_pdf(test_pdf) is False
+
+    # 2. Test du moteur PyMuPDF4LLM (haute vitesse, 0 VRAM)
+    res_mupdf = p1.extract_pdf(test_pdf, pipeline_engine="pymupdf4llm")
+    assert res_mupdf.num_pages >= 2
+    assert len(res_mupdf.markdown_content) > 1000
+    assert "RESOLUTION N° 1" in res_mupdf.markdown_content
+    assert res_mupdf.elapsed_seconds < 10.0  # Ultra rapide
+
+    # 3. Test du mode 'auto' (doit router automatiquement vers pymupdf4llm sur PDF numérique)
+    res_auto = p1.extract_pdf(test_pdf, pipeline_engine="auto")
+    assert res_auto.num_pages >= 2
+    assert len(res_auto.markdown_content) > 1000
+    assert "RESOLUTION N° 1" in res_auto.markdown_content
+
+
+
 

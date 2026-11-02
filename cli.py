@@ -102,6 +102,7 @@ def cmd_process(args: argparse.Namespace) -> None:
         model_override=args.model,
         force_full_page_ocr=args.full_ocr if args.full_ocr else None,
         ocr_engine=args.ocr_engine,
+        pipeline_engine=args.engine,
         images_scale=args.scale,
         progress_callback=on_progress,
     )
@@ -229,6 +230,12 @@ def main() -> None:
         help="Type de document (défaut: auto)",
     )
     p_proc.add_argument("--model", default=None, help="Modèle Ollama à utiliser (ex: qwen3.5:9b, qwen2.5:14b)")
+    p_proc.add_argument(
+        "--engine",
+        choices=["auto", "docling", "pymupdf4llm"],
+        default=None,
+        help="Moteur d'extraction visuelle (Option C: auto, docling, pymupdf4llm)",
+    )
     p_proc.add_argument("--full-ocr", action="store_true", help="Forcer l'OCR pleine page sur toutes les pages")
     p_proc.add_argument("--ocr-engine", choices=["easyocr", "rapidocr"], default=None, help="Moteur OCR")
     p_proc.add_argument("--scale", type=float, default=None, help="Échelle de résolution PDF (ex: 2.5 ou 3.0)")

@@ -48,6 +48,7 @@ class ExtractionPipeline:
         model_override: Optional[str] = None,
         force_full_page_ocr: Optional[bool] = None,
         ocr_engine: Optional[str] = None,
+        pipeline_engine: Optional[str] = None,
         images_scale: Optional[float] = None,
         index_in_chroma: bool = True,
         progress_callback: Optional[Callable[[str], None]] = None,
@@ -55,11 +56,12 @@ class ExtractionPipeline:
         start_total = time.time()
         pdf_path = Path(pdf_path).resolve()
 
-        # Phase 1 : Extraction visuelle & OCR sémantique (Docling)
+        # Phase 1 : Extraction visuelle & OCR sémantique (Multi-moteur Option C : Docling / PyMuPDF4LLM / Auto)
         p1_res = self.phase1.extract_pdf(
             pdf_path=pdf_path,
             force_full_page_ocr=force_full_page_ocr,
             ocr_engine=ocr_engine,
+            pipeline_engine=pipeline_engine,
             images_scale=images_scale,
             progress_callback=progress_callback,
         )

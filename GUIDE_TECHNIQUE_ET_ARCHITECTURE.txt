@@ -1,0 +1,206 @@
+================================================================================
+TEXTEXTRACTIONPRO - GUIDE TECHNIQUE, ARCHITECTURE ET FONCTIONNEMENT
+================================================================================
+
+Date de référence : Novembre 2026
+Environnement d'exécution : 100% Local (Linux / Manjaro)
+Matériel cible : 
+  - Actuel : NVIDIA GeForce RTX 3070 Laptop GPU (8 Go VRAM)
+  - Évolution : NVIDIA GeForce RTX 5070 (16 Go VRAM)
+
+--------------------------------------------------------------------------------
+1. VISION GLOBALE ET OBJECTIFS DU PROJET
+--------------------------------------------------------------------------------
+TextExtractionPro est une pipeline d'ingénierie documentaire locale haut de gamme
+conçue pour traiter des documents PDF extrêmement complexes et denses, tels que :
+  - Les Procès-Verbaux d'Assemblées Générales (PV d'AG de copropriété)
+  - Les devis et factures du bâtiment avec écritures minuscules (clauses, SIRET)
+  - Les tableaux multi-colonnes avec cellules fusionnées et paraphes/tampons
+
+Objectifs clés :
+  1. ZÉRO fuite de données vers le cloud (100% souverain, local via Ollama/PyTorch).
+  2. Respect absolu des contraintes VRAM : exécuter un OCR de vision lourd et un
+     LLM de 7B sur 8 Go de VRAM sans aucun crash Out-Of-Memory (OOM).
+  3. Fidélité numérique intégrale : chaque vote, chaque euro (€), chaque résolution
+     doit être conservé sans hallucination ni inversion d'ordre.
+  4. Triple exploitation des données :
+     - Markdown structuré et synthèse exécutive textuelle
+     - Exports tabulaires complets (Excel multi-feuilles .xlsx, SQLite .db, CSV)
+     - Base vectorielle RAG avec recherche sémantique hybride
+     - Schémas stricts Pydantic exportés en JSON certifié
+
+--------------------------------------------------------------------------------
+2. ARBORESCENCE DU CODE ET RÔLE DES FICHIERS
+--------------------------------------------------------------------------------
+
+/home/yacine/Documents/GitHub/TextExtractionPro/
+│
+├── config.yaml
+│   Configuration centrale du projet : profils matériel (RTX 3070 vs RTX 5070),
+│   paramètres OCR (échelles, moteurs), paramètres LLM (modèles préférés, num_ctx),
+│   paramètres RAG (modèles d'embeddings multilingues, re-ranker, top_k),
+│   et arborescence des dossiers de travail.
+│
+├── run.sh
+│   Script de lancement automatisé. Vérifie la présence du processus 'ollama serve'
+│   en arrière-plan (le démarre automatiquement si absent), puis lance soit
+│   l'interface Web Streamlit (par défaut), soit la commande CLI demandée.
+│
+├── app.py
+│   Interface Web interactive Streamlit divisée en 3 onglets majeurs :
+│     1. Extraction & Synthèse : upload PDF, choix du profil GPU et du moteur OCR,
+│        visualisation de la synthèse, du Markdown brut/structuré, du JSON typé
+│        et téléchargement du classeur Excel et de la base SQLite.
+│     2. Recherche & Questions RAG : chat interactif interrogeant ChromaDB,
+│        avec sélection du document et inspection des extraits et scores RAG.
+│     3. Bibliothèque des fichiers : consultation et téléchargement direct de tous
+│        les livrables générés sur le disque.
+│
+├── cli.py
+│   Interface en ligne de commande (CLI) propulsée par Rich. Permet d'inspecter
+│   le statut matériel ('cli.py status'), de traiter un document individuel
+│   ('cli.py process <doc.pdf>'), de traiter un dossier complet en lot ('batch'),
+│   ou de poser une question RAG ('cli.py ask <question>').
+│
+├── pytest.ini & tests/
+│   Configuration Pytest et suite de tests unitaires complets ('tests/test_pipeline.py').
+│   Valide automatiquement la détection GPU, la conformité des profils, le nettoyage OCR,
+│   la segmentation de résolutions, le moteur RAG, l'export Excel et les schémas Pydantic.
+│
+├── src/
+│   ├── config.py
+│   │   Gestionnaire de configuration Python avec détection automatique du matériel
+│   │   via PyTorch CUDA (VRAM totale, libre, modèle de GPU). Permet le basculement
+│   │   dynamique de profils (rtx3070_8gb <-> rtx5070_16gb).
+│   │
+│   ├── vram_manager.py
+│   │   Gestionnaire de cycle de vie de la VRAM. Entre la Phase 1 (Docling) et la
+│   │   Phase 2 (Ollama), il purge le cache CUDA (empty_cache, ipc_collect) et
+│   │   force le ramasse-miettes (gc.collect). Il permet aussi de décharger
+│   │   explicitement les modèles d'Ollama de la VRAM après traitement.
+│   │
+│   ├── phase1_ocr.py
+│   │   Moteur d'extraction visuelle et OCR sémantique basé sur IBM Docling.
+│   │   Configure TableFormer (reconnaissance géométrique des tableaux) et EasyOCR.
+│   │   Contient la fonction clé 'clean_docling_raw_markdown()' qui déduplique les
+│   │   cellules fusionnées, élimine les paraphes répétés et normalise les titres.
+│   │
+│   ├── phase2_llm.py
+│   │   Moteur de structuration et synthèse via Ollama (Qwen 2.5 7B Instruct).
+│   │   Contient la segmentation déterministe 'segment_pv_ag_resolutions()' qui
+│   │   verrouille les résolutions en blocs immuables '<RES id="X">', garantissant
+│   │   qu'aucun numéro de résolution ne soit altéré ou inversé par le LLM.
+│   │   Génère la fiche de synthèse précédée d'un tableau récapitulatif officiel.
+│   │
+│   ├── table_exporter.py
+│   │   Extracteur tabulaire universel (Option A). Parse les tableaux Markdown en
+│   │   DataFrames Pandas, identifie leur catégorie sémantique (devis_financier,
+│   │   vote_resolution, budget_comptes, general), et génère :
+│   │     - Un classeur Excel multi-feuilles (.xlsx) avec noms de feuilles nettoyés
+│   │     - Une base SQLite locale (.db) permettant des requêtes SQL directes
+│   │     - Des fichiers CSV individuels par tableau.
+│   │
+│   ├── schemas.py
+│   │   Modèles de données stricts Pydantic v2 (Option B) :
+│   │     - CoproAGDocument & ResolutionData (numéro, titre, statut de vote, majorité,
+│   │       voix pour/contre/abstention, montant voté en euros float, synthèse).
+│   │     - DevisFactureDocument & LigneDevisFacture (SIRET, totaux HT/TTC, TVA, lignes).
+│   │     - GeneralDocument (parties prenantes, chiffres clés, résumé).
+│   │
+│   ├── structured_extractor.py
+│   │   Moteur d'extraction sous contrainte JSON Schema native Ollama (Option B).
+│   │   Injecte le schéma Pydantic dans Ollama via 'format: Schema.model_json_schema()',
+│   │   empêchant toute émission de JSON non conforme. Combine ce LLM avec des
+│   │   parseurs regex déterministes de montants français ('965.047,79 €') et de
+│   │   tableaux de vote. Sauvegarde le JSON certifié dans data/output/structured_json/.
+│   │
+│   ├── phase3_rag.py
+│   │   Moteur de RAG sémantique local haute précision (Option A) :
+│   │     - Découpage Markdown basé sur les titres ## générés en Phase 2
+│   │     - Embeddings multilingues : paraphrase-multilingual-MiniLM-L12-v2
+│   │     - Base vectorielle ChromaDB persistante (collection documents_copro_rag_v2)
+│   │     - Détection des résolutions ciblées (ex: 'résolution 7') avec injection
+│   │       garantie du chunk correspondant et boost de score (+2.0)
+│   │     - Re-ranking Cross-Encoder CPU : corrius/cross-encoder-mmarco-mMiniLMv2-L12-H384-v1
+│   │     - Synthèse de réponse sourcée via Qwen 2.5.
+│   │
+│   └── pipeline.py
+│       Orchestrateur central 'ExtractionPipeline' qui assemble l'ensemble des
+│       modules dans un appel unifié 'pipeline.run(pdf_path)'.
+
+--------------------------------------------------------------------------------
+3. SECRETS D'INGÉNIERIE ET RÉSOLUTIONS DE PROBLÈMES CLÉS
+--------------------------------------------------------------------------------
+
+A. GESTION DE LA VRAM (8 Go vs 16 Go) :
+   - Problème : Docling + Ollama 7B simultanés saturent 8 Go de VRAM.
+   - Solution : Alternance stricte. Docling tourne -> Fin de Phase 1 -> Purge
+     complète VRAM PyTorch -> Démarrage Ollama.
+   - Les modèles annexes (Embeddings MiniLM et Re-ranker Cross-Encoder) sont
+     exécutés sur CPU : ils consomment ~150 Mo de RAM ordinaire et s'exécutent
+     en 180 ms pour 15 paires, préservant 100% de la VRAM GPU pour Qwen 2.5.
+
+B. NETTOYAGE DU BRUIT DOCLING (Cellules fusionnées répétées) :
+   - Problème : Docling répétait le texte des cellules fusionnées jusqu'à 6 fois
+     par ligne (ex: 'Mme ARBEY-KATO (225) | Mme ARBEY-KATO (225) | ...').
+   - Solution : Un filtre regex élimine les doublons horizontaux au sein d'une même
+     ligne Markdown, divisant par deux le volume de texte sans perdre aucune donnée.
+
+C. VERROUILLAGE DES RÉSOLUTIONS ET DES NUMÉROS OFFICIELS :
+   - Problème : Les LLMs ont tendance à modifier la numérotation ou à scinder
+     une résolution en plusieurs sous-titres '##' lorsqu'il y a plusieurs votes.
+   - Solution :
+     1. Découpage déterministe préalable en blocs Python immuables.
+     2. Rétrogradation obligatoire de tout sous-titre interne en '###' (niveau 3).
+     3. Tableau récapitulatif généré programmatiquement en tête de synthèse.
+
+D. RECHERCHE RAG HYBRIDE À 3 NIVEAUX :
+   - Problème : La question "résolution 7" échouait car le mot "résolution"
+     est omniprésent dans le document, et ChromaDB renvoyait des résolutions aléatoires.
+   - Solution :
+     1. Détection regex du numéro demandé dans la question de l'utilisateur.
+     2. Récupération forcée du chunk portant le métadonnée 'res_num=7' depuis ChromaDB.
+     3. Application d'un bonus (+2.0) pour la résolution ciblée et pénalité (-0.5)
+        pour les résolutions concurrentes.
+     4. Reranking sémantique Cross-Encoder multilingue.
+
+E. VALIDATION STRICTE PYDANTIC & CONTRAINTE SCHEMA OLLAMA (OPTION B) :
+   - Problème : Besoin d'exporter des données exploitables par des logiciels tiers
+     (ERP, comptabilité, bases relationnelles).
+   - Solution : Schémas Pydantic v2 convertis en JSON Schema et transmis à Ollama
+     via le paramètre natif 'format'. L'inférence LLM est physiquement contrainte
+     de respecter les types (float, int, enum) définis par le schéma.
+
+F. MULTI-MOTEUR D'EXTRACTION VISUELLE & ROUTAGE INTELLIGENT (OPTION C) :
+   - Problème : Traiter des PDFs numériques vectoriels avec un modèle lourd d'OCR
+     comme Docling prend 30-40s inutilement et peut introduire de légers flous
+     de lecture là où le texte est déjà parfaitement encodé.
+   - Solution : Architecture multi-moteurs dynamique :
+     1. 'pymupdf4llm' : Moteur vectoriel natif ultra-rapide (< 1s, 0 Mo VRAM)
+        conservant la disposition multi-colonnes et les tableaux propres.
+     2. 'docling' : Moteur neural lourd (TableFormer + EasyOCR full page) pour
+        les scans papier denses, les tampons et les paraphes.
+     3. 'auto' : Routeur intelligent qui inspecte la densité textuelle des
+        premières pages (< 1ms). Si le PDF est un scan -> Docling ; si le PDF
+        est numérique vectoriel -> PyMuPDF4LLM.
+     Sélectionnable via l'interface Web (Streamlit), le CLI (--engine) et le YAML.
+
+--------------------------------------------------------------------------------
+4. COMMANDES ET UTILISATION PRATIQUE
+--------------------------------------------------------------------------------
+
+Lancer l'interface Web Streamlit :
+  $ ./run.sh
+
+Lancer le statut matériel via CLI :
+  $ ./run.sh cli status
+
+Traiter un fichier PDF en ligne de commande :
+  $ ./run.sh cli process data/input/mon_document.pdf
+
+Poser une question RAG en ligne de commande :
+  $ ./run.sh cli ask "La résolution 7 a-t-elle été votée et pour quel montant ?"
+
+Lancer la suite de tests automatisée (8 tests unitaires) :
+  $ .venv/bin/pytest -v
+================================================================================

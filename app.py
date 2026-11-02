@@ -67,7 +67,17 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    st.subheader("🔍 Phase 1 : OCR Docling")
+    st.subheader("🔍 Phase 1 : Extraction Visuelle & OCR")
+    pipeline_engine = st.selectbox(
+        "Moteur visuel (Option C)",
+        options=["auto", "docling", "pymupdf4llm"],
+        format_func=lambda x: {
+            "auto": "⚡ Auto (Scan -> Docling, Numérique -> PyMuPDF)",
+            "docling": "🔬 IBM Docling (TableFormer + Full Page OCR)",
+            "pymupdf4llm": "🚀 PyMuPDF4LLM (Haute vitesse, 0 VRAM)",
+        }[x],
+        help="Le mode Auto choisit intelligemment entre IBM Docling et PyMuPDF4LLM selon que le document est un scan ou un PDF vectoriel.",
+    )
     doc_type = st.selectbox(
         "Type de document",
         options=["auto", "copropriete_ag", "devis_facture", "general"],
@@ -79,7 +89,7 @@ with st.sidebar:
         }[x],
     )
     ocr_engine = st.selectbox(
-        "Moteur OCR petits caractères",
+        "Moteur OCR petits caractères (Docling)",
         options=["easyocr", "rapidocr"],
         index=0 if config.ocr_settings.get("ocr_engine") == "easyocr" else 1,
         help="EasyOCR est très précis sur le français et les petits caractères ; RapidOCR est plus rapide.",
@@ -185,6 +195,7 @@ with tab_extract:
                     model_override=selected_model,
                     force_full_page_ocr=force_full_ocr,
                     ocr_engine=ocr_engine,
+                    pipeline_engine=pipeline_engine,
                     images_scale=images_scale,
                     index_in_chroma=True,
                     progress_callback=update_ui,
