@@ -144,6 +144,12 @@ def cmd_process(args: argparse.Namespace) -> None:
             "Export JSON Typé (Schéma Pydantic)",
             f"Fichier : {result.structured_json_path}",
         )
+    if getattr(result, "faq_items", None):
+        faq_path = pipeline.config.get_path("output_summary_dir") / f"{pdf_path.stem}_faq.json"
+        summary_table.add_row(
+            "FAQ Débutant ('L'Essentiel en 2 min')",
+            f"{len(result.faq_items)} questions vulgarisées générées\nFichier : {faq_path}",
+        )
     summary_table.add_row("Temps Total", f"[bold]{result.total_elapsed_seconds} secondes[/bold]")
 
     console.print(summary_table)
@@ -179,7 +185,7 @@ def cmd_ask(args: argparse.Namespace) -> None:
     cfg = AppConfig(profile_override=args.profile)
     rag = Phase3RAGManager(cfg)
 
-    console.print(f"[bold cyan]Question RAG :[/bold cyan] {args.question}")
+    console.print(f"[bold cyan]Question :[/bold cyan] {args.question}")
     res = rag.ask(
         question=args.question,
         top_k=args.top_k,
@@ -187,7 +193,15 @@ def cmd_ask(args: argparse.Namespace) -> None:
         model_override=args.model,
     )
 
-    console.print(Panel(res["answer"], title=f"Réponse RAG (Modèle : {res['model']})", border_style="green"))
+    badge = res.get("confidence_badge")
+    if badge:
+        console.print(f"[bold]{badge}[/bold]")
+    if res.get("is_sql"):
+        console.print(f"[cyan]🔢 Calcul exact Text-to-SQL (SQLite) :[/cyan] {res.get('sql_query')}")
+    if res.get("concepts"):
+        console.print(f"[yellow]🏷️ Concepts & thèmes traduits :[/yellow] {', '.join(res.get('concepts'))}")
+
+    console.print(Panel(res["answer"], title=f"Réponse (Moteur : {res['model']})", border_style="green"))
 
     if res["sources"]:
         src_table = Table(title="Sources utilisées (Chunks Markdown)", header_style="bold magenta")

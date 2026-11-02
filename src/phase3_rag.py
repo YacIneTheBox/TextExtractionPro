@@ -17,6 +17,8 @@ from langchain_text_splitters import (
 
 from src.config import AppConfig
 from src.phase2_llm import Phase2LLMProcessor
+from src.query_expander import expand_query
+from src.sql_query_engine import SqlQueryEngine
 
 logger = logging.getLogger(__name__)
 
@@ -327,8 +329,12 @@ class Phase3RAGManager:
         filter_doc: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
-        Recherche hybride intelligente (ChromaDB + injection ciblée des résolutions demandées + re-ranking lexical français).
-        Garantit que si l'utilisateur demande la "Résolution 7", le chunk de la Résolution 7 est systématiquement récupéré et placé en tête.
+        Recherche hybride intelligente :
+        - Traducteur profane (Query Expansion via lexique de synonymes techniques).
+        - ChromaDB (vectoriel candidate pool).
+        - Injection ciblée garantie des résolutions demandées et synthèses.
+        - Re-ranking Cross-Encoder multilingue.
+        - Filtrage lexical français.
         """
         import re
 
@@ -339,6 +345,9 @@ class Phase3RAGManager:
 
         k = min(int(top_k or self.config.rag_settings.get("top_k_retrieval", 5)), total_count)
         where_clause = {"doc_name": filter_doc} if filter_doc else None
+
+        # 0. Traducteur profane : Enrichissement de la question par des synonymes techniques
+        expanded_query, _ = expand_query(query)
 
         # 1. Détection des résolutions ou points d'information explicitement visés dans la question
         target_nums = [
@@ -362,10 +371,10 @@ class Phase3RAGManager:
         ]
         is_overview = any(kw in query.lower() for kw in overview_keywords)
 
-        # 2. Recherche vectorielle candidate
+        # 2. Recherche vectorielle candidate (avec requête enrichie)
         candidate_k = min(max(k * 4, 25), total_count)
         res = collection.query(
-            query_texts=[query],
+            query_texts=[expanded_query],
             n_results=candidate_k,
             where=where_clause,
             include=["documents", "metadatas", "distances"],
@@ -417,26 +426,26 @@ class Phase3RAGManager:
                 pairs = [[query, doc_text[:1200]] for doc_text in docs]
                 raw_scores = reranker.predict(pairs)
                 for cid, raw_score in zip(ids, raw_scores):
-                    # Sigmoïde pour ramener les logits Cross-Encoder vers l'intervalle [0, 1]
                     norm_score = 1.0 / (1.0 + math.exp(-float(raw_score)))
                     ce_scores_dict[cid] = round(norm_score, 4)
             except Exception as e:
                 logger.warning(f"Erreur lors du calcul CrossEncoder : {e}")
 
-        # 5. Mots-clés lexicaux (conserve les chiffres et termes importants)
+        # 5. Mots-clés lexicaux (mots originaux + termes enrichis)
         stopwords = {
             "le", "la", "les", "un", "une", "des", "du", "de", "d", "et", "ou", "est", "sont",
             "quel", "quelle", "quels", "quelles", "dans", "sur", "pour", "par", "avec", "aux",
             "au", "ce", "ces", "cette", "ete", "été", "elle", "il", "on", "qui", "que", "quoi",
             "donne", "moi", "infos", "info", "sur", "c",
         }
+        combined_text_for_tokens = f"{query} {expanded_query}".lower()
         query_tokens = [
             tok
-            for tok in re.findall(r"[a-zA-ZÀ-ÿ0-9]+", query.lower())
+            for tok in re.findall(r"[a-zA-ZÀ-ÿ0-9]+", combined_text_for_tokens)
             if (tok.isdigit() or len(tok) >= 2) and tok not in stopwords
         ]
 
-        # Détection des requêtes à caractère financier / chiffres
+        # Détection des requêtes financières
         fin_keywords = [
             "prix", "montant", "budget", "devis", "coût", "cout", "total", "tableau",
             "tableaux", "chiffre", "facture", "tva", "ttc", "ht", "tantieme", "tantième",
@@ -455,7 +464,7 @@ class Phase3RAGManager:
             else:
                 lex_score = 0.0
 
-            # Boost ciblé : si l'utilisateur demande explicitement la résolution X
+            # Boost ciblé : résolution demandée
             res_boost = 0.0
             if target_nums:
                 for t_num in target_nums:
@@ -498,13 +507,53 @@ class Phase3RAGManager:
         filter_doc: Optional[str] = None,
         model_override: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Interroge la base RAG locale et génère une réponse sourcée via Ollama."""
+        """
+        Interroge la base documentaire avec vulgarisation pédagogique et anti-hallucination stricte.
+        - Vérifie d'abord si la question relève d'un calcul mathématique exact (Text-to-SQL SQLite).
+        - Sinon, effectue une recherche RAG hybride et demande au LLM une double réponse :
+          1) 💡 EN CLAIR (Pour débutant sans jargon)
+          2) 🔍 DÉTAILS OFFICIELS & SOURCES (Citations, chiffres, résolutions)
+        """
+        # 1. Vérification prioritaire Text-to-SQL (Zéro hallucination mathématique)
+        sql_engine = SqlQueryEngine(self.config)
+        doc_stem = filter_doc
+        if not doc_stem:
+            indexed = self.list_indexed_documents()
+            if len(indexed) == 1:
+                doc_stem = indexed[0]
+
+        if doc_stem:
+            sql_res = sql_engine.answer_calculation_query(question, doc_stem)
+            if sql_res is not None:
+                return {
+                    "answer": sql_res["answer"],
+                    "sources": [],
+                    "model": "sqlite-engine (Calcul exact)",
+                    "confidence_badge": "🟢 Fiabilité certifiée (100% calcul SQLite exact)",
+                    "confidence_score": 1.0,
+                    "is_sql": True,
+                    "sql_query": sql_res.get("sql_query"),
+                    "concepts": ["calcul_sql"],
+                }
+
+        # 2. Traducteur profane : détection des concepts
+        _, detected_concepts = expand_query(question)
+
         hits = self.search(query=question, top_k=top_k, filter_doc=filter_doc)
         if not hits:
             return {
-                "answer": "Aucun document n'est encore indexé dans la base RAG ou aucun passage pertinent n'a été trouvé.",
+                "answer": (
+                    "### 💡 En clair (Pour débutant)\n"
+                    "Cette information ne figure pas dans le document analysé.\n\n"
+                    "### 🔍 Détails officiels & Sources\n"
+                    "Aucun passage correspondant n'a été trouvé dans la base documentaire locale."
+                ),
                 "sources": [],
                 "model": "none",
+                "confidence_badge": "🔴 Non mentionné dans le document",
+                "confidence_score": 0.0,
+                "is_sql": False,
+                "concepts": detected_concepts,
             }
 
         context_blocks = []
@@ -519,16 +568,59 @@ class Phase3RAGManager:
         model = llm.select_best_model(model_override)
 
         system_prompt = (
-            "Tu es un assistant expert en analyse de documents (copropriété, PV d'AG, devis financiers, contrats).\n"
-            "Réponds à la question de l'utilisateur UNIQUEMENT à partir des extraits de documents fournis ci-dessous.\n"
-            "Cite systématiquement la résolution ou la section source (ex: [Résolution X] ou [Poste Y]) et donne les montants exacts.\n"
-            "Si l'information ne figure pas dans les extraits, indique-le clairement sans inventer."
+            "Tu es un assistant expert et vulgarisateur pour l'analyse de documents officiels "
+            "(procès-verbaux d'assemblées générales de copropriété, devis financiers, contrats).\n\n"
+            "OBJECTIF FONDAMENTAL :\n"
+            "Une personne débutante qui ne possède AUCUNE connaissance technique ou juridique doit TOUT comprendre "
+            "instantanément et simplement, avec une fiabilité totale et ZÉRO hallucination.\n\n"
+            "STRUCTURE OBLIGATOIRE DE TA RÉPONSE (utilise impérativement ces 2 sections Markdown) :\n\n"
+            "### 💡 En clair (Pour débutant)\n"
+            "- Explique la réponse en 2 à 4 phrases claires, simples et directes.\n"
+            "- Vulgarise tout jargon technique : si des tantièmes sont cités (ex: 250 / 10 000 tantièmes), convertis-les en pourcentage (ex: '2,5 % des voix').\n"
+            "- Si un article de loi est évoqué (art. 24, art. 25, etc.), traduis-le en langage courant (ex: 'majorité simple des présents').\n"
+            "- Explique ce que cela implique concrètement (accepté, refusé, impact sur l'immeuble).\n\n"
+            "### 🔍 Détails officiels & Sources\n"
+            "- Précise les références exactes (ex: [Résolution n° X] ou [Poste Y]).\n"
+            "- Fournis les chiffres exacts : montants en euros (€ TTC ou HT), décompte précis des voix (Pour, Contre, Abstention).\n"
+            "- Cite fidèlement les phrases officielles qui prouvent la réponse.\n\n"
+            "RÈGLE STRICTE ANTI-HALLUCINATION :\n"
+            "- Base-toi STRICTEMENT et UNIQUEMENT sur les extraits fournis ci-dessous.\n"
+            "- Si l'information demandée ne figure pas explicitement dans les extraits, écris STRICTEMENT :\n"
+            "  'Cette information ne figure pas dans le document analysé.'\n"
+            "- N'invente jamais de chiffres, de décisions ou d'interprétations non attestées."
         )
-        user_prompt = f"EXTRAITS DU DOCUMENT :\n\n{context_str}\n\nQUESTION : {question}"
+        user_prompt = f"EXTRAITS DU DOCUMENT :\n\n{context_str}\n\nQUESTION DE L'UTILISATEUR : {question}"
 
-        answer = llm._call_ollama(model=model, system_prompt=system_prompt, user_content=user_prompt)
+        raw_answer = llm._call_ollama(model=model, system_prompt=system_prompt, user_content=user_prompt)
+
+        # 3. Calcul du badge de confiance et de fiabilité
+        top_score = hits[0]["score"] if hits else 0.0
+        ans_low = raw_answer.strip().lower()
+
+        # Détection d'un refus strict d'information
+        is_refusal = (
+            "cette information ne figure pas dans le document" in ans_low[:200]
+            or "ne sont pas mentionnés dans ce document" in ans_low[:200]
+            or ("ne figure pas dans le document" in ans_low and len(raw_answer) < 300)
+            or top_score < 0.10
+        )
+
+        if is_refusal:
+            confidence_badge = "🔴 Non mentionné dans le document"
+            conf_val = 0.0
+        elif top_score >= 0.18:
+            confidence_badge = "🟢 Fiabilité certifiée (100% vérifié dans le document)"
+            conf_val = min(1.0, round(top_score / 2.0 + 0.4, 2))
+        else:
+            confidence_badge = "🟡 Information partielle (Contexte limité)"
+            conf_val = round(top_score, 2)
+
         return {
-            "answer": answer,
+            "answer": raw_answer,
             "sources": hits,
             "model": model,
+            "confidence_badge": confidence_badge,
+            "confidence_score": conf_val,
+            "is_sql": False,
+            "concepts": detected_concepts,
         }

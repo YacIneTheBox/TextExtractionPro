@@ -220,8 +220,9 @@ with tab_extract:
         m3.metric("Modèle LLM (Phase 2)", res.phase2.model_used, f"{res.phase2.elapsed_seconds}s")
         m4.metric("Chunks RAG créés (Phase 3)", f"{res.phase3.num_chunks} chunks", f"Type: {res.phase2.detected_doc_type}")
 
-        sub_sum, sub_struct, sub_json, sub_tables, sub_raw, sub_chunks = st.tabs(
+        sub_faq, sub_sum, sub_struct, sub_json, sub_tables, sub_raw, sub_chunks = st.tabs(
             [
+                "💡 L'Essentiel en 2 min (FAQ Débutant)",
                 "📋 Fiche de Synthèse (.md / .txt)",
                 "🏛️ Markdown Structuré (Phase 2)",
                 "🏷️ Données Typées JSON (Pydantic)",
@@ -230,6 +231,22 @@ with tab_extract:
                 "🧩 Découpage Chunks RAG (Phase 3)",
             ]
         )
+
+        with sub_faq:
+            faq_items = getattr(res, "faq_items", None)
+            if not faq_items:
+                faq_file = config.get_path("output_summary_dir") / f"{res.pdf_path.stem}_faq.json"
+                if faq_file.exists():
+                    faq_items = json.loads(faq_file.read_text(encoding="utf-8"))
+
+            if faq_items:
+                st.markdown("### 💡 L'Essentiel en 2 minutes — Questions & Réponses Vulgarisées")
+                st.caption("Comprenez les décisions majeures, les travaux et le budget sans jargon technique.")
+                for item in faq_items:
+                    with st.expander(f"{item.get('icon', '❓')} **{item['question']}**", expanded=True):
+                        st.markdown(item["answer"])
+            else:
+                st.info("Aucune FAQ disponible pour ce document.")
 
         with sub_sum:
             dl1, dl2 = st.columns(2)
@@ -365,13 +382,39 @@ with tab_rag:
     if not indexed_docs:
         st.info("Aucun document n'est encore indexé dans ChromaDB. Traitez un PDF dans l'onglet 1 pour activer le RAG.")
     else:
-        question = st.chat_input("Posez une question précise (ex: Quel est le montant TTC du devis toiture ? La résolution 4 a-t-elle été votée ?)")
-        if question:
-            st.session_state.chat_history.append({"role": "user", "content": question})
-            with st.spinner(f"Recherche dans ChromaDB et génération de la réponse via {selected_model}..."):
-                doc_filter_val = None if filter_doc == "Tous les documents" else filter_doc
+        doc_filter_val = None if filter_doc == "Tous les documents" else filter_doc
+
+        # Suggestions FAQ Débutant rapides ("L'Essentiel en 2 minutes")
+        target_doc = doc_filter_val or (indexed_docs[0] if len(indexed_docs) == 1 else None)
+        suggested_faq = None
+        if target_doc:
+            faq_path = config.get_path("output_summary_dir") / f"{target_doc}_faq.json"
+            if faq_path.exists():
+                try:
+                    suggested_faq = json.loads(faq_path.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+
+        if suggested_faq:
+            st.markdown("💡 **Questions rapides suggérées (L'Essentiel en 2 minutes) :**")
+            cols = st.columns(min(len(suggested_faq), 4))
+            for i, item in enumerate(suggested_faq[:4]):
+                with cols[i]:
+                    if st.button(f"{item.get('icon', '❓')} {item['question']}", key=f"faq_btn_{i}", use_container_width=True):
+                        st.session_state.pending_question = item["question"]
+                        st.rerun()
+
+        chat_input_val = st.chat_input("Posez une question en langage simple ou technique (ex: Quels sont les travaux sur le toit ? Total des budgets votés ?)")
+        active_question = chat_input_val
+        if "pending_question" in st.session_state and st.session_state.pending_question:
+            active_question = st.session_state.pending_question
+            del st.session_state.pending_question
+
+        if active_question:
+            st.session_state.chat_history.append({"role": "user", "content": active_question})
+            with st.spinner(f"Recherche et analyse via {selected_model}..."):
                 ans = rag_mgr.ask(
-                    question=question,
+                    question=active_question,
                     top_k=top_k,
                     filter_doc=doc_filter_val,
                     model_override=selected_model,
@@ -380,13 +423,27 @@ with tab_rag:
                     {
                         "role": "assistant",
                         "content": ans["answer"],
-                        "sources": ans["sources"],
-                        "model": ans["model"],
+                        "sources": ans.get("sources", []),
+                        "model": ans.get("model", "unknown"),
+                        "confidence_badge": ans.get("confidence_badge"),
+                        "confidence_score": ans.get("confidence_score"),
+                        "is_sql": ans.get("is_sql", False),
+                        "sql_query": ans.get("sql_query"),
+                        "concepts": ans.get("concepts", []),
                     }
                 )
 
         for msg in st.session_state.chat_history:
             with st.chat_message(msg["role"]):
+                if msg["role"] == "assistant":
+                    badge = msg.get("confidence_badge")
+                    if badge:
+                        st.markdown(f"**Indicateur de fiabilité :** {badge}")
+                    if msg.get("is_sql") and msg.get("sql_query"):
+                        st.info(f"🔢 **Calcul exact Text-to-SQL exécuté sur SQLite :** `{msg.get('sql_query')}`")
+                    if msg.get("concepts"):
+                        st.caption(f"🏷️ Thèmes & concepts traduits : {', '.join(msg.get('concepts'))}")
+
                 st.markdown(msg["content"])
                 if msg.get("sources"):
                     with st.expander(f"📚 Voir les {len(msg['sources'])} extraits sources (Chunks Markdown)"):
@@ -427,14 +484,15 @@ with tab_library:
             excel_file = config.get_path("output_tables_dir") / f"{stem}_tableaux.xlsx"
             sqlite_file = config.get_path("output_tables_dir") / f"{stem}_tables.db"
             json_file = config.get_path("output_json_dir") / f"{stem}_structured.json"
+            faq_file = config.get_path("output_summary_dir") / f"{stem}_faq.json"
 
-            if excel_file.exists() or sqlite_file.exists() or json_file.exists():
-                st.markdown("#### 📊 Exports Typés & Tableaux (Pydantic / Excel / SQLite)")
-                col_tab1, col_tab2, col_tab3 = st.columns(3)
+            if excel_file.exists() or sqlite_file.exists() or json_file.exists() or faq_file.exists():
+                st.markdown("#### 📊 Exports Typés & Tableaux (Pydantic / Excel / SQLite / FAQ)")
+                col_tab1, col_tab2, col_tab3, col_tab4 = st.columns(4)
                 with col_tab1:
                     if json_file.exists():
                         st.download_button(
-                            "⬇️ Télécharger JSON Pydantic (.json)",
+                            "⬇️ Télécharger JSON Pydantic",
                             data=json_file.read_text(encoding="utf-8"),
                             file_name=json_file.name,
                             mime="application/json",
@@ -444,7 +502,7 @@ with tab_library:
                     if excel_file.exists():
                         with open(excel_file, "rb") as f:
                             st.download_button(
-                                "⬇️ Télécharger Classeur Excel (.xlsx)",
+                                "⬇️ Télécharger Excel (.xlsx)",
                                 data=f.read(),
                                 file_name=excel_file.name,
                                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -454,12 +512,21 @@ with tab_library:
                     if sqlite_file.exists():
                         with open(sqlite_file, "rb") as f:
                             st.download_button(
-                                "⬇️ Télécharger Base SQLite (.db)",
+                                "⬇️ Télécharger SQLite (.db)",
                                 data=f.read(),
                                 file_name=sqlite_file.name,
                                 mime="application/x-sqlite3",
                                 use_container_width=True,
                             )
+                with col_tab4:
+                    if faq_file.exists():
+                        st.download_button(
+                            "⬇️ Télécharger FAQ (.json)",
+                            data=faq_file.read_text(encoding="utf-8"),
+                            file_name=faq_file.name,
+                            mime="application/json",
+                            use_container_width=True,
+                        )
                 st.divider()
 
             c1, c2 = st.columns(2)

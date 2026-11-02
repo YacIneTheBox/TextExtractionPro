@@ -31,88 +31,89 @@ Tableau Récapitulatif Officiel des 19 Résolutions (Ordre et Numéros Certifié
 ---
 
 
->> Résumé des Résolutions Adoptées et Refusées
+>> Résumé et Analyse du Procès-Verbal de l'Assemblée Générale
 
 #### Résolution 1 (Approbation du procès-verbal de l'AG du 27/05/2021)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 2 (Approbation du compte administratif de l'exercice 2021)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 2 (Approbation du bilan et des comptes de l'exercice clos au 31/12/2021)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 3 (Approbation du bilan de l'exercice 2021)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 3 (Approbation du rapport moral du président de la copropriété)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 4 (Approbation du rapport moral de l'assemblée générale)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 4 (Approbation du rapport du syndic)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 5 (Approbation du rapport financier de l'assemblée générale)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 5 (Approbation du rapport du conseil syndical)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 6 (Approbation du rapport de l'auditeur)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 6 (Approbation du rapport de l'expert-comptable)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 7 (Approbation du rapport du syndic)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 7 (Approbation du budget prévisionnel de l'exercice du 01/01/2022 au 31/12/2022 pour un montant de 918.911,54 €)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 0 contre, 334 abstentions.
+- Résultat : Adoptée à la majorité absolue.
 
-#### Résolution 8 (Approbation du budget prévisionnel de l'exercice 2022-2023)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 8 (Actualisation du budget prévisionnel de l'exercice du 01/01/2022 au 31/12/2022 pour un montant de 927.990,84 €)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Adoptée à la majorité simple.
 
-#### Résolution 9 (Approbation du budget prévisionnel de l'exercice 2023-2024)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 9 (Approbation du budget prévisionnel de l'exercice du 01/01/2023 au 31/12/2023 pour un montant de 927.990,84 €)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Adoptée à la majorité simple.
 
-#### Résolution 10 (Approbation du budget prévisionnel de l'exercice 2024-2025)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 10 (Décisions à prendre concernant la réalisation et la gestion des travaux de ravalement)
+- Statut : Refusé
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Refusée.
 
-#### Résolution 11 (Approbation du budget prévisionnel de l'exercice 2025-2026)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 334 copropriétaires (13,34%) ont voté par abstention.
+#### Résolution 11 (Souscription auprès de la Caisse d'Epargne et de Prévoyance Ile-de-France d'un emprunt collectif au nom du syndicat des copropriétaires destiné au financement de ravalement au bénéfice des seuls copropriétaires décidant d'y participer et mandat donné au syndic à l'effet de le signer (Prêt collectif à adhésion volontaire &lt; Copro 100, &gt;))
+- Statut : Sans objet
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Sans objet.
 
-#### Résolution 12 (Actualisation du budget prévisionnel de l'exercice 2022-2023)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont voté par abstention.
+#### Résolution 12 (Délegation de pouvoir pour le prélèvement des quotes-parts de l'emprunt collectif et le recouvrement des impayés)
+- Statut : Sans objet
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Sans objet.
 
-#### Résolution 13 (Approbation du budget prévisionnel de l'exercice 2023-2024)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont voté par abstention.
+#### Résolution 13 (Decision à prendre concernant le remboursement de l'avance du financement de départ à la retraite du gardien)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Adoptée à la majorité simple.
 
-#### Résolution 14 (Décisions à prendre concernant la réalisation et la gestion des travaux de ravalement)
-- Statut: Refusé
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont voté par abstention.
+#### Résolution 14 (Saisie immobilière Monsieur et Madame Treis Thomas)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 2 copropriétaires ont voté contre, 334 abstentions.
+- Résultat : Adoptée à la majorité simple.
 
-#### Résolution 15 (Souscription auprès de la Caisse d'Epargne et de Prévoyance Ile-de-France d'un emprunt collectif au nom du syndicat des copropriétaires)
-- Statut: Sans objet
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont voté par abstention.
-
-#### Résolution 16 (Délégation de pouvoir pour le prélèvement des quotes-parts de l'emprunt collectif et le recouvrement des impayés)
-- Statut: Sans objet
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont voté par abstention.
-
-#### Résolution 17 (Décision à prendre concernant le remboursement de l'avance du financement de départ à la retraite du gardien)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 5 copropriétaires (2,773 voix) ont voté contre, 6 copropriétaires (2,907 voix) ont voté par abstention.
-
-#### Résolution 18 (Saisie immobilière Monsieur et Madame Treis Thomas)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 5 copropriétaires (2,773 voix) ont voté contre, 6 copropriétaires (2,907 voix) ont voté par abstention.
-
-#### Résolution 19 (Autorisation permanente accordée à la police municipale pour pénétrer dans les parties communes)
-- Statut: Voté
-- Vote: 152 copropriétaires (64,264 voix) ont voté pour, 5 copropriétaires (2,773 voix) ont voté contre, 6 copropriétaires (2,907 voix) ont voté par abstention.
+#### Résolution 15 (Autorisation permanente accordée à la police municipale pour pénétrer dans les parties communes)
+- Statut : Voté
+- Vote : 152 copropriétaires ont voté pour, 5 copropriétaires ont voté contre, 6 copropriétaires ont abstenu.
+- Résultat : Adoptée à la majorité simple.
 
 
 >> Conclusion
-- Total de copropriétaires présents et représentés: 152
-- Total de voix exprimées: 64,264
-- Total de voix non exprimées (abstentions): 13,34%
+- Statut Final : Les résolutions 1 à 15 ont été adoptées ou refusées conformément aux majorités requises, sauf la résolution 10 qui a été refusée. Les résolutions 11 et 12 sont sans objet.
 
-Le procès-verbal a été clos à Ohoo, et la séance a été levée.
+- Date de clôture : Ohoo (date non précisée dans le procès-verbal).
+
+- Action en contestation : Les actions en contestation des décisions des assemblées générales doivent être introduites par les copropriétaires opposants ou défaillants dans un délai de deux mois à compter de la notification du procès-verbal de l'assemblée, sans ses annexes.
+
+- Signature : Le procès-verbal a été signé par le président, les scrutateurs (si désignés) et le secrétaire.

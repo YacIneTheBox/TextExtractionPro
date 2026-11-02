@@ -272,5 +272,51 @@ def test_option_c_multi_engine_and_smart_router():
     assert "RESOLUTION N° 1" in res_auto.markdown_content
 
 
+def test_query_expander_and_lexicon():
+    from src.query_expander import detect_sql_intent, expand_query
+
+    # Test expansion vocabulaire profane -> technique
+    expanded, concepts = expand_query("C'est quoi les travaux sur le toit et la fuite ?")
+    assert "toit" in concepts or "fuite" in concepts
+    assert "toiture" in expanded or "étanchéité" in expanded
+
+    # Test détection d'intention SQL
+    assert detect_sql_intent("Quel est le total des travaux votés ?") is True
+    assert detect_sql_intent("Combien au total ?") is True
+    assert detect_sql_intent("Quel est le projet le plus cher ?") is True
+    assert detect_sql_intent("Qui a été désigné président de séance ?") is False
+
+
+def test_sql_query_engine():
+    from src.sql_query_engine import SqlQueryEngine
+
+    cfg = AppConfig(profile_override="rtx3070_8gb")
+    engine = SqlQueryEngine(cfg)
+
+    # Sécurité SQL : rejet des modifications
+    assert engine.execute_safe_sql("PV_AG2022", "DROP TABLE master_resolutions;") is None
+    assert engine.execute_safe_sql("PV_AG2022", "DELETE FROM master_resolutions;") is None
+
+    # Test calcul exact sur PV_AG2022 s'il existe
+    res_calc = engine.answer_calculation_query("Quel est le total des travaux votés ?", "PV_AG2022")
+    if res_calc is not None:
+        assert res_calc["is_sql"] is True
+        assert res_calc["confidence"] == 1.0
+        assert "€ TTC" in res_calc["answer"]
+
+
+def test_faq_generator():
+    from src.faq_generator import generate_faq
+
+    cfg = AppConfig(profile_override="rtx3070_8gb")
+    faq = generate_faq("PV_AG2022", cfg)
+    assert isinstance(faq, list)
+    if faq:
+        assert "question" in faq[0]
+        assert "answer" in faq[0]
+        assert "icon" in faq[0]
+
+
+
 
 

@@ -1,0 +1,17 @@
+[
+  {
+    "icon": "✅",
+    "question": "Quelles sont les principales décisions adoptées ?",
+    "answer": "Au cours de cette séance, **0 résolutions** ont été approuvées par les copropriétaires. Voici les décisions principales :\n\n"
+  },
+  {
+    "icon": "💶",
+    "question": "Quel est le budget total et les montants financiers votés ?",
+    "answer": "Le montant total cumulé de l'ensemble des budgets et travaux adoptés s'élève à **0.00 € TTC** (engagés sur les comptes de charges et travaux approuvés)."
+  },
+  {
+    "icon": "🏢",
+    "question": "Qui gère l'immeuble et quand s'est tenue l'assemblée ?",
+    "answer": "L'assemblée générale de la **Copropriété** s'est réunie le **Date non spécifiée** sous la convocation du syndic **Cabinet gestionnaire**."
+  }
+]

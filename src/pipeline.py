@@ -7,10 +7,12 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from src.config import AppConfig
+from src.faq_generator import generate_faq
 from src.phase1_ocr import OCRResult, Phase1DoclingExtractor
 from src.phase2_llm import Phase2LLMProcessor, Phase2Result
 from src.phase3_rag import Phase3RAGManager, Phase3Result
 from src.schemas import StructuredDocument
+from src.sql_query_engine import SqlQueryEngine
 from src.structured_extractor import StructuredExtractor
 from src.table_exporter import ExtractedTable, TableExporter
 
@@ -26,6 +28,7 @@ class PipelineResult:
     table_paths: dict[str, Path]
     structured_json_path: Path
     structured_data: Optional[StructuredDocument]
+    faq_items: Optional[list[dict]]
     total_elapsed_seconds: float
     profile_used: str
 
@@ -101,6 +104,15 @@ class ExtractionPipeline:
         )
         structured_json_path = self.structured_extractor.save_json(structured_data, pdf_path.stem)
 
+        # Initialisation de la table relationnelle SQL (Text-to-SQL exact sans hallucination)
+        sql_engine = SqlQueryEngine(self.config)
+        sql_engine.ensure_master_table(pdf_path.stem)
+
+        # Génération automatique de la FAQ Débutant ("L'Essentiel en 2 minutes")
+        if progress_callback:
+            progress_callback("Génération de la FAQ Débutant 'L\'Essentiel en 2 minutes'...")
+        faq_items = generate_faq(pdf_path.stem, self.config)
+
         total_elapsed = round(time.time() - start_total, 2)
         if progress_callback:
             progress_callback(f"Pipeline terminée avec succès en {total_elapsed}s !")
@@ -113,6 +125,7 @@ class ExtractionPipeline:
             table_paths=table_paths,
             structured_json_path=structured_json_path,
             structured_data=structured_data,
+            faq_items=faq_items,
             total_elapsed_seconds=total_elapsed,
             profile_used=self.config.active_profile_key,
         )

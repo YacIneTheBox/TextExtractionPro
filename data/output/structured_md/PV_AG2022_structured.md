@@ -5,10 +5,13 @@
 ## [Informations Générales] - En-tête et Feuille de Présence
 
 ### Copropriété : AGATE
-### Adresse : 19 RUE BOBILLOT 75013 PARIS
+### Adresse : 19 Rue Bobillot, 75013 Paris
 ### Date : 13/04/2022
 
-### Syndic : NEXITY PARIS IGH 83-85 BOULEVARD VINCENT AURIOL CS 91340 75646 PARIS CEDEX 13
+### Syndic : NEXITY PARIS IGH
+### 83-85 Boulevard Vincent Auriol
+### CS 91340
+### 75646 Paris CEDEX 13
 
 ### Nombre de copropriétaires présents/représentés et absents avec leurs tantièmes
 
@@ -441,7 +444,7 @@ Ce qui porte le nombre de présents et représentés ou ayant voté par correspo
 
 Clé de répartition 0003-1 Charges communes générales Article 25 / Article 25-1
 
-Conformément aux dispositions prévues à l'article 21 de la loi du 10 juillet 1965, l'Assemblée Générale fixe à la somme de 1.500,00 € HT le montant des marchés et contrats à partir duquel la consultation du Conseil Syndical est rendue obligatoire
+Conformément aux dispositions prévues à lArticle 21 de la loi du 10 juillet 1965, I'Assemblée Générale fixe à la somme de 1.500,00 € HT le montant des marchés et contrats à partir duquel la consultation du Conseil Syndical est rendue obligatoire
 
 ### Vote sur la proposition
 
@@ -502,7 +505,7 @@ Clé de répartition 0003-1 Charges communes générales
 
 Article 24
 
-Conformément aux dispositions de l'article 43 du décret du 17 mars 1967, l'Assemblée Générale approuve le budget prévisionnel joint à la convocation pour l'exercice du 01/01/2023 au 31/12/2023. Le budget détaillé par postes de dépenses a été élaboré par le Syndic assisté du Conseil Syndical, arrêté à la somme de 927.990,84 € et sera appelé par provisions trimestrielles exigibles le Ier jour de la période fixée.
+Conformément aux dispositions de l'article 43 du décret du 17 mars 1967, l'Assemblée Générale approuve le budget prévisionnel joint à la convocation pour l'exercice du 01/01/2023 au 31/12/2023. Le budget détaillé par postes de dépenses a été élaboré par le Syndic assisté du Conseil Syndical, arrêté à la somme de 927.990,84 € et sera appelé par provisions trimestrielles exigibles le 1er jour de la période fixée.
 
 Le montant de ce budget pourra être révisé lors de la prochaine Assemblée Générale en fonction des dépenses réelles de l'exercice en cours et de l'évolution à attendre des charges courantes de fonctionnement.
 
@@ -715,7 +718,7 @@ Compte-tenu du résultat du vote à la résolution n'14 Décisions à prendre co
 
 Clé de répartition 0003-1 Charges communes générales Article 24
 
-L'assemblée générale; conformément au dernier alinéa de l'article 26-6 de loi n 65-557 du 10 juillet 1965 et sous réserve de la souscription du ou des prêts collectifs décidés par la\_présente assemblée générale; autorise le syndic à déléguer à la Caisse dEpargne et de Prévoyance Ile-de-France, avec son accord, la faculté de prélever   les sommes dues au titre du   remboursement du collectif et du   paiement   des accessoires directement sur les comptes bancaires des copropriétaires y participant; ainsi qu'à mettre en œuvre les voies de recouvrement en cas dimpayé. prêt
+L'assemblée générale; conformément au dernier alinéa de l'article 26-6 de loi n 65-557 du 10 juillet 1965 et sous réserve de la souscription du ou des prêts collectifs décidés par la présente assemblée générale; autorise le syndic à déléguer à la Caisse dEpargne et de Prévoyance Ile-de-France, avec son accord, la faculté de prélever   les sommes dues au titre du   remboursement du collectif et du   paiement   des accessoires directement sur les comptes bancaires des copropriétaires y participant; ainsi qu'à mettre en œuvre les voies de recouvrement en cas dimpayé. prêt
 
 Compte-tenu du résultat du vote à la résolution n'14 Décisions à prendre concernant la réalisation et la gestion des travaux de ravalement, le vote de la présente décision devient &lt; sans objet &gt;
 
@@ -749,7 +752,7 @@ Clé de répartition 0003-1 Charges communes générales Article 25 Article 25-1
 
 - 1 Saisie immobilière en vue de la vente des lots de Monsieur et Madame TREIS Thomas
 
-L'assemblée générale; après avoir   pris connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
+L'assemblée générale; après avoir pris connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
 
 - Propriétaires des lots ci-après désignés 8377 (appartement) 8014 (cave) du règlement de copropriété
 - Redevable au syndicat des copropriétaires de la somme de 25.637,49 € à la date du 09 mars 2022.
@@ -758,31 +761,31 @@ L'assemblée générale; après avoir   pris connaissance de l'état actuel des 
 - Autorise, conformément aux termes du décret du 9 juin 1986, la saisie immobilière en vue de la vente des lots dont le détenteur est propriétaire
 - Décide de confier la procédure de saisie immobilière à Maître ELBAZ ou à défaut à tout autre avocat;
 
-L'assemblée   générale   prend acte qu'à défaut   denchérisseur, le   syndicat de copropriété sera déclaré adjudicataire d'office.
+L'assemblée générale prend acte qu'à défaut d'enchérisseur, le syndicat de copropriété sera déclaré adjudicataire d'office.
 
 - 2 Montant de la mise à prix des lots de en vue de leur vente judiciaire.
 
-L'Assemblée générale ayant décidé dengager une procédure de saisie immobilière à l'encontre de Monsieur et Madame TREIS Thomas
+L'Assemblée générale ayant décidé d'engager une procédure de saisie immobilière à l'encontre de Monsieur et Madame TREIS Thomas
 
 - Propriétaire des lots ci-après désignés 8377 (appartement) 8014 (cave) du règlement de copropriété
 - Fixe le montant de la mise à prix à 50.000,00 € ;
 
-L'Assemblée générale   prend acte qu'à défaut   d'enchérisseur , le   syndicat de   copropriété sera déclaré adjudicataire d'office
+L'Assemblée générale prend acte qu'à défaut d'enchérisseur, le syndicat de copropriété sera déclaré adjudicataire d'office
 
 ### Dans cette hypothèse; l'assemblée générale
 
-- Autorise le syndic à faire procéder, par un expert indépendant; à l'estimation de la valeur du bien ou de sa valeur locative, en vue de sa remise en vente ou de sa mise en location.
+- Autorise le syndic à faire procéder, par un expert indépendant, à l'estimation de la valeur du bien ou de sa valeur locative, en vue de sa remise en vente ou de sa mise en location.
 - Décide de remettre lesdits biens en vente
 
 - 3 Détermination du montant des sommes estimées irrecouvrables
 
-L'Assemblée générale, après avoir pris   connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
+L'Assemblée générale, après avoir pris connaissance de l'état actuel des procédures en recouvrement à l'encontre de Monsieur et Madame TREIS Thomas
 
 - Propriétaire des lots ci-après désignés 8377 (appartement) 8014 (cave) du règlement de copropriété
 - Redevable au syndicat des copropriétaires de la somme de 25.637,49 € à la date du 09 mars 2022.
 - Constate une créance douteuse pour la somme de 25.637,49 €, et décide en conséquence de ne pas constituer de provision pour dépréciation de créances douteuses.
 
-La   provision nécessaire fera lobjet dune répartition en charges communes générales entre tous les copropriétaires; au titre de lexercice comptable au cours duquel la créance sera effectivement constatée comme irrécouvrable
+La provision nécessaire fera l'objet d'une répartition en charges communes générales entre tous les copropriétaires; au titre de l'exercice comptable au cours duquel la créance sera effectivement constatée comme irrécouvrable
 
 | Vote sur la proposition 1 - Saisie immobilière en vue de la vente des lots de Monsieur et Madame TREIS Thomas |  |  |
 | --- | --- | --- |
@@ -791,10 +794,10 @@ La   provision nécessaire fera lobjet dune répartition en charges communes gé
 | Ont voté contre | 2 copropriétaire(s) | 1125 / 100000 voix |
 | Mme PLE Caroline (334), Mme VENDRELY SABINE (791) |  |  |
 | Abstentions | - | 3991 / 100000 voix |
-| M. CASTIN YVAN (518), M. et Mme LABAIED Nizar représentés par M. et Mme LERAUT PATRICK (530), M. et Mme MILLERET   (782), Indivision PETIT Serge Clément (654), Mme TOURNAIRE HUGUETTE (334), M. et Mme WEILL J.B (518), M. et Mme ZUNINO THIERRY représentés par Mme TOURNAIRE HUGUETTE |  |  |
+| M. CASTIN YVAN (518), M. et Mme LABAIED Nizar représentés par M. et Mme LERAUT PATRICK (530), M. et Mme MILLERET (782), Indivision PETIT Serge Clément (654), Mme TOURNAIRE HUGUETTE (334), M. et Mme WEILL J.B (518), M. et Mme ZUNINO THIERRY représentés par Mme TOURNAIRE HUGUETTE (655) |  |  |
 | (655) Ont voté pour | 144 copropriétaire(s) | 59364 / 100000 voix |
 
-Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à larticle 25 de la loi du 10 juillet 1965.
+Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à l'article 25 de la loi du 10 juillet 1965.
 
 ### Vote sur la proposition 2 Montant de la mise à prix des lots de en vue de leur vente judiciaire.
 
@@ -872,7 +875,7 @@ voix /
 
 voix
 
-Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à larticle 25 de la loi du 10 juillet 1965.
+Cette résolution est adoptée à la majorité absolue de 50001 voix sur 100000 voix, conformément à l'article 25 de la loi du 10 juillet 1965.
 
 ---
 

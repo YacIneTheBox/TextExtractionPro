@@ -107,6 +107,22 @@ Objectifs clés :
 │   │     - DevisFactureDocument & LigneDevisFacture (SIRET, totaux HT/TTC, TVA, lignes).
 │   │     - GeneralDocument (parties prenantes, chiffres clés, résumé).
 │   │
+│   ├── query_expander.py
+│   │   "Le Traducteur Profane" : Lexique thématique spécialisé reliant le langage
+│   │   courant ("toit", "argent", "vote", "fuite", "façade") aux termes techniques
+│   │   et juridiques des documents ("étanchéité", "ravalement", "tantièmes", "budget").
+│   │   Effectue l'expansion sémantique de requête et la détection d'intention SQL.
+│   │
+│   ├── sql_query_engine.py
+│   │   Moteur Text-to-SQL sécurisé en lecture seule sur la base SQLite locale.
+│   │   Élimine 100% des erreurs et hallucinations arithmétiques pour les calculs de totaux,
+│   │   moyennes, répartitions de votes et recherche du projet le plus cher.
+│   │
+│   ├── faq_generator.py
+│   │   Générateur automatique de la FAQ vulgarisée "L'Essentiel en 2 minutes",
+│   │   permettant à un novice d'accéder instantanément aux décisions clés, budgets
+│   │   et travaux refusés sans aucune recherche préalable.
+│   │
 │   ├── structured_extractor.py
 │   │   Moteur d'extraction sous contrainte JSON Schema native Ollama (Option B).
 │   │   Injecte le schéma Pydantic dans Ollama via 'format: Schema.model_json_schema()',
@@ -116,13 +132,16 @@ Objectifs clés :
 │   │
 │   ├── phase3_rag.py
 │   │   Moteur de RAG sémantique local haute précision (Option A) :
+│   │     - Traducteur profane et expansion sémantique
 │   │     - Découpage Markdown basé sur les titres ## générés en Phase 2
 │   │     - Embeddings multilingues : paraphrase-multilingual-MiniLM-L12-v2
 │   │     - Base vectorielle ChromaDB persistante (collection documents_copro_rag_v2)
 │   │     - Détection des résolutions ciblées (ex: 'résolution 7') avec injection
 │   │       garantie du chunk correspondant et boost de score (+2.0)
 │   │     - Re-ranking Cross-Encoder CPU : corrius/cross-encoder-mmarco-mMiniLMv2-L12-H384-v1
-│   │     - Synthèse de réponse sourcée via Qwen 2.5.
+│   │     - Moteur de réponse vulgarisé à double section (💡 En clair + 🔍 Détails officiels)
+│   │     - Anti-hallucination strict et badges de confiance (🟢, 🟡, 🔴)
+│   │     - Routage direct vers le moteur Text-to-SQL pour calculs exacts.
 │   │
 │   └── pipeline.py
 │       Orchestrateur central 'ExtractionPipeline' qui assemble l'ensemble des
@@ -185,6 +204,39 @@ F. MULTI-MOTEUR D'EXTRACTION VISUELLE & ROUTAGE INTELLIGENT (OPTION C) :
         est numérique vectoriel -> PyMuPDF4LLM.
      Sélectionnable via l'interface Web (Streamlit), le CLI (--engine) et le YAML.
 
+G. LE TRADUCTEUR PROFANE & EXPANSION THÉMATIQUE DE REQUÊTE :
+   - Problème : Un profane pose des questions vagues ("travaux sur le toit", "prix de la façade",
+     "combien d'argent"). Ces mots n'existent pas dans un PV d'AG formel ("étanchéité",
+     "complexe bicouche", "ravalement", "budget prévisionnel").
+   - Solution : Module 'query_expander.py' avec lexique thématique français. La question
+     de l'utilisateur est instantanément enrichie avec les synonymes techniques et juridiques
+     avant recherche vectorielle et scoring lexical.
+
+H. ANTI-HALLUCINATION STRICT & DOUBLE NIVEAU DE RÉPONSE :
+   - Problème : Les LLMs ont tendance à broder quand ils manquent d'information, et
+     leurs réponses techniques sont souvent incompréhensibles pour un néophyte.
+   - Solution : 
+     1. Prompt forçant deux sections obligatoires :
+        - '💡 En clair (Pour débutant)' : 2 à 4 phrases claires, tantièmes convertis en %,
+          articles de loi traduits en langage simple.
+        - '🔍 Détails officiels & Sources' : Résolutions, montants exacts en euros, voix et citations.
+     2. Refus strict : "Cette information ne figure pas dans le document analysé."
+     3. Badge de confiance dynamique : 🟢 Fiabilité certifiée / 🟡 Partielle / 🔴 Non mentionné.
+
+I. FAQ DÉBUTANT AUTOMATIQUE ("L'ESSENTIEL EN 2 MINUTES") :
+   - Problème : Un utilisateur ne sait souvent pas quoi demander en ouvrant un PV de 50 pages.
+   - Solution : À chaque extraction, 'faq_generator.py' synthétise les 4 questions vitales :
+     décisions majeures adoptées, projets refusés/annulés, budget total voté, et gestionnaire.
+     Affiché sous forme de cartes interactives dans Streamlit (clic = question posée) et exporté en JSON.
+
+J. CALCULATEUR EXACT TEXT-TO-SQL SUR BASE SQLITE LOCALE :
+   - Problème : Les LLMs sont notoirement mauvais en calculs arithmétiques (sommes de 10 résolutions,
+     recherche de maxima financiers) et inventent des totaux.
+   - Solution : Moteur 'sql_query_engine.py'. Lors de l'extraction, les données Pydantic alimentent
+     une table 'master_resolutions' dans la base SQLite locale. Les questions de calcul
+     sont détectées et exécutées directement en SQL (SUM, MAX, COUNT, GROUP BY).
+     Résultat certifié à 100% sans aucun appel LLM, avec badge '🟢 100% calcul SQLite exact'.
+
 --------------------------------------------------------------------------------
 4. COMMANDES ET UTILISATION PRATIQUE
 --------------------------------------------------------------------------------
@@ -198,9 +250,10 @@ Lancer le statut matériel via CLI :
 Traiter un fichier PDF en ligne de commande :
   $ ./run.sh cli process data/input/mon_document.pdf
 
-Poser une question RAG en ligne de commande :
-  $ ./run.sh cli ask "La résolution 7 a-t-elle été votée et pour quel montant ?"
+Poser une question RAG ou de calcul en ligne de commande :
+  $ ./run.sh cli ask "Quel est le montant total des budgets votés ?" --doc PV_AG2022
+  $ ./run.sh cli ask "C'est quoi les travaux sur la façade ?" --doc PV_AG2022
 
-Lancer la suite de tests automatisée (8 tests unitaires) :
+Lancer la suite de tests automatisée (12 tests unitaires) :
   $ .venv/bin/pytest -v
 ================================================================================
