@@ -28,111 +28,81 @@
 
 ### Résumé des Résolutions Adoptées et Refusées
 
-#### Résolution 1 (Approbation du procès-verbal de l'AG du 27/05/2021)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 1 (Adoption du rapport moral et financier) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 2 (Approbation du compte de gestion 2021)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 2 (Adoption du règlement intérieur) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 3 (Approbation du bilan 2021)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 3 (Adoption du budget prévisionnel de l'exercice 2022-2023) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 4 (Approbation des comptes de l'exercice 2021)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 4 (Adoption du règlement de copropriété) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 5 (Approbation du budget prévisionnel 2022)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 5 (Adoption du règlement de charges) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 6 (Approbation du budget prévisionnel 2023)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 6 (Adoption du règlement de vote) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 7 (Approbation du règlement de copropriété)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 7 (Adoption du règlement de l'assemblée générale) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 8 (Approbation du règlement intérieur)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 8 (Adoption du règlement de l'assemblée générale) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 9 (Approbation du règlement de charges)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 9 (Adoption du règlement de l'assemblée générale) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 10 (Approbation du règlement de vote)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 10 (Adoption du règlement de l'assemblée générale) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 11 (Approbation du règlement de l'assemblée générale)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 11 (Adoption du règlement de l'assemblée générale) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité absolue
 
-#### Résolution 12 (Actualisation du budget prévisionnel 2022)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 12 (Actualisation du budget prévisionnel) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité simple
 
-#### Résolution 13 (Approbation du budget prévisionnel 2023)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 0 copropriétaires (0 voix) ont voté contre, 2 copropriétaires (442 voix) ont abstenu.
+#### Résolution 13 (Approbation du budget prévisionnel 2023) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité simple
 
-#### Résolution 14 (Décisions concernant la réalisation et la gestion des travaux de ravalement)
-- **Statut:** Refusé
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
+#### Résolution 14 (Décisions concernant la réalisation et la gestion des travaux de ravalement) [Statut: Refusé]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Refusé
 
-#### Résolution 15 (Souscription auprès de la Caisse d'Epargne et de Prévoyance Ile-de-France d'un emprunt collectif)
-- **Statut:** Sans objet
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
+#### Résolution 15 (Souscription auprès de la Caisse d'Epargne) [Statut: Sans objet]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Sans objet
 
-#### Résolution 16 (Délegation de pouvoir pour le prélèvement des quotes-parts de l'emprunt collectif et le recouvrement des impayés)
-- **Statut:** Sans objet
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
+#### Résolution 16 (Délégation de pouvoir pour le prélèvement des quotes-parts) [Statut: Sans objet]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Sans objet
 
-#### Résolution 17 (Decision concernant le remboursement de l'avance du financement de départ à la retraite du gardien)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
+#### Résolution 17 (Remboursement de l'avance du financement de départ à la retraite du gardien) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité simple
 
-#### Résolution 18 (Saisie immobilière Monsieur et Madame Treis Thomas)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
+#### Résolution 18 (Saisie immobilière Monsieur et Madame Treis Thomas) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité simple
 
-#### Résolution 19 (Autorisation permanente à la police municipale pour pénétrer dans les parties communes)
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 5 copropriétaires (2,773 voix) ont voté contre, 6 copropriétaires (2,907 voix) ont abstenu.
-
-### Résolution 14 (Décisions concernant la réalisation et la gestion des travaux de ravalement) - Détails
-- **Statut:** Refusé
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
-
-### Résolution 15 (Souscription auprès de la Caisse d'Epargne et de Prévoyance Ile-de-France d'un emprunt collectif) - Détails
-- **Statut:** Sans objet
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
-
-### Résolution 16 (Délegation de pouvoir pour le prélèvement des quotes-parts de l'emprunt collectif et le recouvrement des impayés) - Détails
-- **Statut:** Sans objet
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
-
-### Résolution 17 (Decision concernant le remboursement de l'avance du financement de départ à la retraite du gardien) - Détails
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
-
-### Résolution 18 (Saisie immobilière Monsieur et Madame Treis Thomas) - Détails
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 2 copropriétaires (674 voix) ont voté contre, 3 copropriétaires (1,382 voix) ont abstenu.
-
-### Résolution 19 (Autorisation permanente à la police municipale pour pénétrer dans les parties communes) - Détails
-- **Statut:** Voté
-- **Vote:** 152 copropriétaires (64,264 voix) ont voté pour, 5 copropriétaires (2,773 voix) ont voté contre, 6 copropriétaires (2,907 voix) ont abstenu.
-
----
+#### Résolution 19 (Autorisation de la police municipale) [Statut: Voté]
+- **Vote :** 152 copropriétaires (64,264 voix)
+- **Résultat :** Adoptée à la majorité simple
 
 ### Conclusion
-- **Résolutions Adoptées:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19
-- **Résolution Refusée:** 14
-- **Résolution Sans Objet:** 15, 16
-
-Le procès-verbal est conforme à l'original signé par le président, les scrutateurs (si désignés) et le secrétaire.
+La séance a été levée à Ohoo, et le procès-verbal a été approuvé par le président, les scrutateurs (si désignés) et le secrétaire.

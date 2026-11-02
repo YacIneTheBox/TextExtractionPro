@@ -5,26 +5,20 @@
 ## [Informations Générales] - En-tête et Feuille de Présence
 
 ### Copropriété : AGATE
-#### Adresse de l'immeuble : 19 Rue Bobillot, 75013 Paris
+### Adresse : 19 RUE BOBILLOT 75013 PARIS
+### Date : 13/04/2022
 
-#### Date : 13/04/2022
+### Syndic : NEXITY PARIS IGH 83-85 BOULEVARD VINCENT AURIOL CS 91340 75646 PARIS CEDEX 13
 
-### PROCES VERBAL DE L'ASSEMBLÉE GÉNÉRALE
+### Nombre de copropriétaires présents/représentés et absents avec leurs tantièmes
 
-### Le mercredi 13 avril 2022 à 17h30
+#### Présents et Représentés ou ayant voté par correspondance
+- 148 copropriétaires
+- 62917 / 100000 voix
 
-Les copropriétaires de la copropriété AGATE se sont réunis en Assemblée Générale à l'adresse suivante : TIMHOTEL (ex HOLIDAY INN) 178 BOULEVARD VINCENT AURIOL 75013 PARIS
-
-Sur convocation individuelle leur a été faite par le syndic par lettres recommandées avec accusés de réception ou par voie électronique ou contre émargement.
-
-| Présents et Représentés ou ayant voté par correspondance | 148 copropriétaire(s) | 62917 / 100000 voix |
-| --- | --- | --- |
-| Absents | 124 copropriétaire(s) | 37083 / 100000 voix |
-| Total | 272 copropriétaire(s) | 100000 / 100000 voix |
-
-Conformément à l'article 14 du décret n°67-223 du 17 mars 1967 modifié, il a été établi une feuille de présence a été émargée par chaque membre entrant en séance; tant en leur nom personnel que comme mandataire éventuel.
-
-La feuille de présence, certifiée sincère et véritable, permet de constater que 148 copropriétaires sur 272 sont présents ou représentés et possèdent 62917 voix sur 100000 voix. Elle identifie les copropriétaires ayant voté par correspondance.
+#### Absents
+- 124 copropriétaires
+- 37083 / 100000 voix
 
 ### Etaient absents
 
@@ -320,7 +314,7 @@ Cette résolution est adoptée à la majorité simple de 31276 voix sur 62550 vo
 
 ## [Résolution 8] - Quitus au syndic pour sa gestion de lexercice arrete au 31/12/2021 - [Voté]
 
-Mme ARBEY-KATO Mayumi (225) Mme ARNOULT représentée par Mme PERIN Mane Madeleine (334), Indivision BENICHOU Michèle Eric Olivier représentée par M et Mme LAVIGNE MICHEL (919), MM. CORNILLEAU Michel ou Alain représentés par M. RAFALOVICH Alexandre (224) Mme COTTIN CHRISTIANE (232), M. DEGUILLAUME CLAUDE (790), Mme DELOUCHE DUMAINE (340), M. et Mme DIETSCHY Gilles (510), Mme DOS SANTOS LEFEBVRE ANNICK (742) M. DUCOUTUMANY MAXIME représenté par M. RAFALOVICH Alexandre (334), M. et Mme FONTENEAU représentés par M. LAURENT J (365), M. et Mme FONTENEAU GEORGES représentés par M. LAURENT J (334), Mme GAULARD Y reprèsentée par Mme PERIN Mane Madeleine (518), Mme JASMINOFF (654), M LAURENT J (519), M. et Mme LAVIGNE MICHEL (658) Mme LEPAGNOL FLORENCE (531), M. et Mme LEROUX MAURICE (519), Mme MAITRE Marie-Laure (334), Indivision MARTINET ISABELLE (531), M et Mme MONTULL HENRI représentés par M. WEINBERG (225), M. MONTULL HENRI représenté par M. WEINBERG (124), M. et Mme NAVI FARHAD représentés par M. RAFALOVICH Alexandre (334), Mme PERIN Marie Madeleine (519), M. PIERRE MICHAEL représenté par M. et Mme LAVIGNE MICHEL (334), M. PIERRE YVES représenté par M. et Mme LAVIGNE MICHEL (655), M. POURCI François représenté par M WEINBERG (365), M. RAFALOVICH Alexandre (334), M. et Mme RAFALOVICH ET GATT (654) Mme SCHNEIDER CIO MME SCHNEIDER M représentée par M. LAURENT (334), Mme SCHNEIDER MONIQUE . représentée par M. LAURENT J (620) M. WEINBERG (914) Mme WROBLEWSKI Corinne (217)
+Mme ARBEY-KATO Mayumi (225) Mme ARNOULT représentée par Mme PERIN Mane Madeleine (334), Indivision BENICHOU Michèle Eric Olivier représentée par M et Mme LAVIGNE MICHEL (919), MM. CORNILLEAU Michel ou Alain représentés par M. RAFALOVICH Alexandre (224) Mme COTTIN CHRISTIANE (232), M. DEGUILLAUME CLAUDE (790), Mme DELOUCHE DUMAINE (340), M. et Mme DIETSCHY Gilles (510), Mme DOS SANTOS LEFEBVRE ANNICK (742) M. DUCOUTUMANY MAXIME représenté par M. RAFALOVICH Alexandre (334), M. et Mme FONTENEAU représentés par M. LAURENT J (365), M. et Mme FONTENEAU GEORGES représentés par M. LAURENT J (334), Mme GAULARD Y représentée par Mme PERIN Mane Madeleine (518), Mme JASMINOFF (654), M LAURENT J (519), M. et Mme LAVIGNE MICHEL (658) Mme LEPAGNOL FLORENCE (531), M. et Mme LEROUX MAURICE (519), Mme MAITRE Marie-Laure (334), Indivision MARTINET ISABELLE (531), M et Mme MONTULL HENRI représentés par M. WEINBERG (225), M. MONTULL HENRI représenté par M. WEINBERG (124), M. et Mme NAVI FARHAD représentés par M. RAFALOVICH Alexandre (334), Mme PERIN Marie Madeleine (519), M. PIERRE MICHAEL représenté par M. et Mme LAVIGNE MICHEL (334), M. PIERRE YVES représenté par M. et Mme LAVIGNE MICHEL (655), M. POURCI François représenté par M WEINBERG (365), M. RAFALOVICH Alexandre (334), M. et Mme RAFALOVICH ET GATT (654) Mme SCHNEIDER CIO MME SCHNEIDER M représentée par M. LAURENT (334), Mme SCHNEIDER MONIQUE . représentée par M. LAURENT J (620) M. WEINBERG (914) Mme WROBLEWSKI Corinne (217)
 
 Clé de répartition 0003-1 Charges communes générales Article 24
 
@@ -383,7 +377,7 @@ Il convient de procéder au renouvellement de leur mandat et à la désignation 
 - M. GUISSARD
 
 - M. BRION
-- Mme DEMARRE
+2. Mme DEMARRE
 
 ### Vote sur la candidature de Mme MAITRE
 
@@ -448,7 +442,7 @@ Ce qui porte le nombre de présents et représentés ou ayant voté par correspo
 
 Clé de répartition 0003-1 Charges communes générales Article 25 / Article 25-1
 
-Conformément aux dispositions prévues à l'article 21 de la loi du 10 juillet 1965, l'Assemblée Générale fixe à la somme de 1.500,00 € HT le montant des marchés et contrats à partir duquel la consultation du Conseil Syndical est rendue obligatoire
+Conformément aux dispositions prévues à lArticle 21 de la loi du 10 juillet 1965, I'Assemblée Générale fixe à la somme de 1.500,00 € HT le montant des marchés et contrats à partir duquel la consultation du Conseil Syndical est rendue obligatoire
 
 ### Vote sur la proposition
 
@@ -722,7 +716,7 @@ Compte-tenu du résultat du vote à la résolution n'14 Décisions à prendre co
 
 Clé de répartition 0003-1 Charges communes générales Article 24
 
-L'assemblée générale; conformément au dernier alinéa de l'article 26-6 de loi n 65-557 du 10 juillet 1965 et sous réserve de la souscription du ou des prêts collectifs décidés par la présente assemblée générale; autorise le syndic à déléguer à la Caisse dEpargne et de Prévoyance Ile-de-France, avec son accord, la faculté de prélever les sommes dues au titre du remboursement du collectif et du paiement des accessoires directement sur les comptes bancaires des copropriétaires y participant; ainsi qu'à mettre en œuvre les voies de recouvrement en cas d'impayé. prêt
+L'assemblée générale; conformément au dernier alinéa de l'article 26-6 de loi n 65-557 du 10 juillet 1965 et sous réserve de la souscription du ou des prêts collectifs décidés par la\_présente assemblée générale; autorise le syndic à déléguer à la Caisse dEpargne et de Prévoyance Ile-de-France, avec son accord, la faculté de prélever   les sommes dues au titre du   remboursement du collectif et du   paiement   des accessoires directement sur les comptes bancaires des copropriétaires y participant; ainsi qu'à mettre en œuvre les voies de recouvrement en cas dimpayé. prêt
 
 Compte-tenu du résultat du vote à la résolution n'14 Décisions à prendre concernant la réalisation et la gestion des travaux de ravalement, le vote de la présente décision devient &lt; sans objet &gt;
 
@@ -732,7 +726,7 @@ Compte-tenu du résultat du vote à la résolution n'14 Décisions à prendre co
 
 Clé de répartition 0003-1 Charges communes générales Article 24
 
-L'Assemblée Générale, après en avoir délibéré, décide de procéder au remboursement de l'avance du financement relatif au départ à la retraite du gardien d'un montant de 50.000,00 €
+L'Assemblée Générale, après en avoir délibéré, décide de procéder au remboursement de lavance du financement relatif au départ à la retraite du gardien dun montant de 50.000,00 €
 
 Ce remboursement sera effectué de façon concomitante avec la reddition des comptes de l'exercice au 31 décembre 2021.
 
